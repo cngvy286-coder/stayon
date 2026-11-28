@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Chrome extension build output (npm run build:extension).
+    "extension/dist/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

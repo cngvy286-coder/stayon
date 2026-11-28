@@ -26,8 +26,17 @@ export default function FocusPage() {
       <p className="flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
         <Icon name="shield" className="mt-0.5 size-4 shrink-0 text-sky-600" />
         <span>
-          Trang này lưu các luật chặn của bạn. Để <b>chặn thật</b> trên Chrome, bạn cần cài tiện ích
-          STAYON (sắp có). Tiện ích sẽ tự đọc các luật đang bật ở đây.
+          Trang này lưu các luật chặn của bạn. Để <b>chặn thật</b> trên Chrome, hãy cài tiện ích{" "}
+          <b>STAYON Focus</b> và đăng nhập cùng tài khoản: tiện ích tự đọc các luật đang bật ở đây
+          (cập nhật mỗi 5 phút).{" "}
+          <a
+            href="https://github.com/cngvy286-coder/stayon#chrome-extension-stayon-focus"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            Cách cài tiện ích
+          </a>
         </span>
       </p>
 

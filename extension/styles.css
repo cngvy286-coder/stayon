@@ -1,0 +1,155 @@
+/* STAYON palette (same tokens as the web app's globals.css). */
+:root {
+  --brand-50: #eef0ff;
+  --brand-100: #e0e4ff;
+  --brand-600: #5048e5;
+  --brand-700: #433bca;
+  --canvas: #f8f8fc;
+  --surface: #ffffff;
+  --line: #e6e6f0;
+  --ink: #1e1b3a;
+  --ink-muted: #5d5a78;
+  --rose-50: #fff1f2;
+  --rose-600: #e11d48;
+  --rose-700: #be123c;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font:
+    14px/1.5 "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.logo {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand-600);
+  color: #fff;
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 12px 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+input {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px var(--brand-100);
+}
+
+button,
+.button {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--brand-600);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--brand-700);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button:focus-visible,
+.button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.error {
+  border-radius: 10px;
+  background: var(--rose-50);
+  padding: 8px 10px;
+  color: var(--rose-700);
+  font-size: 13px;
+}
+
+.badge {
+  border-radius: 999px;
+  background: var(--rose-50);
+  padding: 1px 8px;
+  color: var(--rose-700);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+[hidden] {
+  display: none !important;
+}
