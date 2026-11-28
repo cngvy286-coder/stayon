@@ -7,6 +7,7 @@ import { RuleList } from "@/components/focus/RuleList";
 import { Icon } from "@/components/ui/Icon";
 import { getBlockRules } from "@/lib/data/blockRules";
 import { getUserTimezone } from "@/lib/data/events";
+import { EXTENSION_GUIDE_URL } from "@/lib/focus/extensionGuide";
 
 export const metadata: Metadata = { title: "Tập trung" };
 
@@ -28,9 +29,9 @@ export default function FocusPage() {
         <span>
           Trang này lưu các luật chặn của bạn. Để <b>chặn thật</b> trên Chrome, hãy cài tiện ích{" "}
           <b>STAYON Focus</b> và đăng nhập cùng tài khoản: tiện ích tự đọc các luật đang bật ở đây
-          (cập nhật mỗi 5 phút).{" "}
+          (cập nhật ngay khi bạn đổi luật).{" "}
           <a
-            href="https://github.com/cngvy286-coder/stayon#chrome-extension-stayon-focus"
+            href={EXTENSION_GUIDE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold underline"

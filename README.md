@@ -64,15 +64,8 @@ Tiện ích Chrome (Manifest V3) trong thư mục [`extension/`](extension) ch�
 - Mỗi phút tính lại luật nào đang hiệu lực (dùng chung `src/lib/focus/rules.ts` với web) và chuyển hướng
   trang bị chặn sang màn hình "Đang tập trung" bằng `declarativeNetRequest`.
 
-Cài thử (chế độ nhà phát triển):
-
-```bash
-npm run build:extension   # tạo extension/dist từ .env.local
-```
-
-1. Mở `chrome://extensions`, bật **Developer mode**.
-2. Bấm **Load unpacked** → chọn thư mục `extension/dist`.
-3. Bấm biểu tượng STAYON Focus trên thanh công cụ → đăng nhập.
+Cài thử: `npm run build:extension` rồi **Load unpacked** thư mục `extension/dist` ở `chrome://extensions`.
+Hướng dẫn từng bước, quyền tiện ích xin và cách xử lý lỗi: **[docs/extension.md](docs/extension.md)**.
 
 ## Scripts
 
