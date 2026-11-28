@@ -4,6 +4,8 @@
 
 STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, theo dõi tiến độ công việc và **chặn các website gây xao nhãng theo khung giờ**, để rèn tính kỷ luật và nâng cao hiệu suất.
 
+🌐 **Demo:** [stayon-vert.vercel.app](https://stayon-vert.vercel.app) — đăng ký tài khoản miễn phí để dùng thử.
+
 🚧 **Trạng thái:** đang phát triển (MVP). Xem lộ trình chi tiết trong [docs/plan.md](docs/plan.md).
 
 ## Tính năng
@@ -41,6 +43,17 @@ cp .env.example .env.local
 # 3. Chạy dev server tại http://localhost:3000
 npm run dev
 ```
+
+## Deploy
+
+Ứng dụng chạy trên **Vercel** (gói Hobby), database và đăng nhập trên **Supabase Cloud** (gói Free).
+Mỗi lần merge vào `main`, Vercel tự build và cập nhật bản production.
+
+1. Import repo vào Vercel, framework **Next.js** (giữ cấu hình build mặc định).
+2. Khai báo biến môi trường `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. Trên Supabase → **Authentication → URL Configuration**: đặt **Site URL** là địa chỉ Vercel và thêm
+   `https://<địa-chỉ-vercel>/**`, `http://localhost:3000/**` vào **Redirect URLs**.
+4. Chạy các file trong `supabase/migrations/` theo thứ tự (SQL Editor) cho một project Supabase mới.
 
 ## Scripts
 
