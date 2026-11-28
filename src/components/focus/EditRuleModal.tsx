@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { deleteBlockRule, updateBlockRule } from "@/app/(app)/focus/actions";
 import { ConfirmDeleteButton } from "@/components/ui/ConfirmDeleteButton";
 import { Modal } from "@/components/ui/Modal";
+import { notifyExtension } from "@/lib/focus/extensionSignal";
 import { formatTime } from "@/lib/focus/rules";
 import type { BlockRule } from "@/types/blockRule";
 
@@ -40,7 +41,10 @@ export function EditRuleModal({ rule, open, onClose }: EditRuleModalProps) {
             label="Xóa luật"
             question={`Xóa luật chặn ${rule.domain}? Không thể hoàn tác.`}
             onConfirm={() => deleteBlockRule(rule.id)}
-            onDeleted={onClose}
+            onDeleted={() => {
+              notifyExtension();
+              onClose();
+            }}
           />
         </div>
       </div>

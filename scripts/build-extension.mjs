@@ -105,6 +105,7 @@ await build({
     background: path.join(src, "src/background.ts"),
     popup: path.join(src, "src/popup.ts"),
     blocked: path.join(src, "src/blocked.ts"),
+    content: path.join(src, "src/content.ts"),
   },
   outdir: out,
   bundle: true,
@@ -119,7 +120,23 @@ await build({
   logLevel: "warning",
 });
 
-for (const file of ["manifest.json", "popup.html", "blocked.html", "styles.css"]) {
+// The content script runs only on the STAYON site (and localhost for development); it relays
+// "rules changed" from the page so the extension syncs instantly.
+const manifest = JSON.parse(await readFile(path.join(src, "manifest.json"), "utf8"));
+manifest.content_scripts = [
+  {
+    matches: [`${new URL(appUrl).origin}/*`, "http://localhost/*"],
+    js: ["content.js"],
+    run_at: "document_start",
+  },
+];
+await writeFile(
+  path.join(out, "manifest.json"),
+  `${JSON.stringify(manifest, null, 2)}
+`,
+);
+
+for (const file of ["popup.html", "blocked.html", "styles.css"]) {
   await copyFile(path.join(src, file), path.join(out, file));
 }
 for (const size of [16, 48, 128]) {

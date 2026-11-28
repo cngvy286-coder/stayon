@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { WeekdayPicker } from "@/components/ui/WeekdayPicker";
+import { notifyExtension } from "@/lib/focus/extensionSignal";
 
 const initialState: BlockRuleFormState = { status: "idle" };
 
@@ -47,7 +48,9 @@ export function RuleForm({ action, initialValues, submitLabel, onCancel, onSaved
   const [days, setDays] = useState(() => parseDays(initialValues.days));
 
   useEffect(() => {
-    if (state.status === "success") onSaved();
+    if (state.status !== "success") return;
+    notifyExtension();
+    onSaved();
   }, [state, onSaved]);
 
   return (

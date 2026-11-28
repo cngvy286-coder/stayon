@@ -77,4 +77,5 @@ $("signout").addEventListener("click", (event) => {
 
 $<HTMLAnchorElement>("open-focus").href = `${APP_URL}/focus`;
 
-void run({ type: "status" });
+// Opening the popup fetches the latest rules (signed out: just shows the sign-in form).
+void run({ type: "sync" });

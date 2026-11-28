@@ -16,6 +16,10 @@ const actions = vi.hoisted(() => ({
 }));
 vi.mock("@/app/(app)/focus/actions", () => actions);
 
+// The signal that makes the Chrome extension sync right away.
+const signal = vi.hoisted(() => ({ notifyExtension: vi.fn() }));
+vi.mock("@/lib/focus/extensionSignal", () => signal);
+
 const VN = "Asia/Ho_Chi_Minh";
 /** Monday 23/11/2026, 09:00 in Vietnam. */
 const NOW = "2026-11-23T02:00:00.000Z";
@@ -41,6 +45,7 @@ function deferred<T>() {
 
 beforeEach(() => {
   Object.values(actions).forEach((fn) => fn.mockReset());
+  signal.notifyExtension.mockReset();
 });
 
 describe("RuleList", () => {
@@ -66,7 +71,7 @@ describe("RuleList", () => {
     expect(screen.queryByText("Đang chặn")).not.toBeInTheDocument();
   });
 
-  it("flips the switch immediately and saves it", async () => {
+  it("flips the switch immediately, saves it and tells the extension", async () => {
     const save = deferred<{ ok: true }>();
     actions.setBlockRuleEnabled.mockReturnValue(save.promise);
     const user = userEvent.setup();
@@ -77,7 +82,9 @@ describe("RuleList", () => {
     expect(screen.getByRole("switch", { name: "Bật luật chặn facebook.com" })).not.toBeChecked();
     expect(screen.queryByText("Đang chặn")).not.toBeInTheDocument();
     expect(actions.setBlockRuleEnabled).toHaveBeenCalledWith(rule().id, false);
+    expect(signal.notifyExtension).not.toHaveBeenCalled();
     save.resolve({ ok: true });
+    await vi.waitFor(() => expect(signal.notifyExtension).toHaveBeenCalledOnce());
   });
 
   it("flips the switch back and shows the error when saving fails", async () => {
@@ -92,6 +99,7 @@ describe("RuleList", () => {
 
     expect(await screen.findByText("Không đổi được trạng thái.")).toBeInTheDocument();
     expect(await screen.findByRole("switch", { checked: true })).toBeInTheDocument();
+    expect(signal.notifyExtension).not.toHaveBeenCalled();
   });
 
   it("edits a rule by id and deletes only after confirmation", async () => {
@@ -143,6 +151,7 @@ describe("AddRuleButton", () => {
     expect(formData.getAll("days")).toEqual(["1", "2", "3", "4", "5", "6", "7"]);
     expect(formData.get("startTime")).toBe("08:00");
     expect(formData.get("endTime")).toBe("11:30");
+    await vi.waitFor(() => expect(signal.notifyExtension).toHaveBeenCalledOnce());
   });
 
   it("shows a duplicate-rule error from the server", async () => {
@@ -160,5 +169,6 @@ describe("AddRuleButton", () => {
 
     expect(await screen.findByText("Luật này đã có rồi.")).toBeInTheDocument();
     expect(screen.getByLabelText("Trang web cần chặn")).toHaveValue("facebook.com");
+    expect(signal.notifyExtension).not.toHaveBeenCalled();
   });
 });
