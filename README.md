@@ -55,6 +55,25 @@ Mỗi lần merge vào `main`, Vercel tự build và cập nhật bản producti
    `https://<địa-chỉ-vercel>/**`, `http://localhost:3000/**` vào **Redirect URLs**.
 4. Chạy các file trong `supabase/migrations/` theo thứ tự (SQL Editor) cho một project Supabase mới.
 
+## Chrome Extension (STAYON Focus)
+
+Tiện ích Chrome (Manifest V3) trong thư mục [`extension/`](extension) chặn các trang web theo luật ở trang **Tập trung**.
+
+- Đăng nhập bằng tài khoản STAYON; đọc luật đang bật bằng phiên của người dùng (RLS áp dụng), đồng bộ **ngay khi bạn đổi luật** trên trang Tập trung
+  (trang gửi tín hiệu qua content script chỉ chạy trên STAYON), khi mở popup, và mỗi 5 phút để dự phòng.
+- Mỗi phút tính lại luật nào đang hiệu lực (dùng chung `src/lib/focus/rules.ts` với web) và chuyển hướng
+  trang bị chặn sang màn hình "Đang tập trung" bằng `declarativeNetRequest`.
+
+Cài thử (chế độ nhà phát triển):
+
+```bash
+npm run build:extension   # tạo extension/dist từ .env.local
+```
+
+1. Mở `chrome://extensions`, bật **Developer mode**.
+2. Bấm **Load unpacked** → chọn thư mục `extension/dist`.
+3. Bấm biểu tượng STAYON Focus trên thanh công cụ → đăng nhập.
+
 ## Scripts
 
 | Lệnh | Chức năng |

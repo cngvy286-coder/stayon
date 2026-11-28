@@ -4,6 +4,7 @@ import { useOptimistic, useState, useTransition } from "react";
 
 import { setBlockRuleEnabled } from "@/app/(app)/focus/actions";
 import { Alert } from "@/components/ui/Alert";
+import { notifyExtension } from "@/lib/focus/extensionSignal";
 import type { BlockRule } from "@/types/blockRule";
 
 import { RuleItem } from "./RuleItem";
@@ -34,7 +35,8 @@ export function RuleList({ rules, nowIso, timeZone }: RuleListProps) {
     startTransition(async () => {
       setEnabled({ id, enabled });
       const result = await setBlockRuleEnabled(id, enabled);
-      if (!result.ok) setError(result.message);
+      if (result.ok) notifyExtension();
+      else setError(result.message);
     });
   };
 

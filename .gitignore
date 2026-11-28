@@ -43,3 +43,7 @@ next-env.d.ts
 
 # supabase cli
 supabase/.temp
+
+# chrome extension build output (and packed .crx files from "Pack extension")
+extension/dist
+*.crx
