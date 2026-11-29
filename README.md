@@ -16,8 +16,8 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Đăng ký / đăng nhập | Supabase Auth, xác nhận email, quên mật khẩu, bảo vệ route | ✅ Xong |
 | Thời khóa biểu | Lịch tuần, thêm / sửa / xóa, lịch lặp lại hàng tuần | ✅ Xong |
 | Công việc & tiến độ | Danh sách việc, đổi trạng thái, dashboard % hoàn thành | ✅ Xong |
-| Nhắc nhở | Thông báo trên trình duyệt | ⏳ Đang làm |
-| Chế độ tập trung | Chrome Extension chặn website theo khung giờ | 📋 Kế hoạch |
+| Nhắc nhở | Thông báo trên trình duyệt khi tab STAYON đang mở | ✅ Xong |
+| Chế độ tập trung | Luật chặn web theo khung giờ, Chrome Extension, phiên tập trung Pomodoro | ✅ Xong |
 
 ## Tech stack
 

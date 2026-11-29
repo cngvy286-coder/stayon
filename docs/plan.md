@@ -80,6 +80,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 
 ---
 
+## Giai đoạn 7 — Bảo mật (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 7.1 | ~~Đăng nhập 2 lớp~~ — **❌ Đã hủy 29/11/2026** (giữ đăng nhập bằng mật khẩu; xem `docs/tasks/7.1.md`) | L | `supabase/migrations/*` (dọn database) | Database về như trước 7.1 |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash
