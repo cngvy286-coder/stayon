@@ -21,13 +21,16 @@ export const signInSchema = z.object({
   password: z.string().min(1, "Vui lòng nhập mật khẩu."),
 });
 
+/** Shown in the greeting; same rule at sign-up and in Cài đặt. */
+export const displayNameSchema = z
+  .string()
+  .trim()
+  .min(1, "Vui lòng nhập tên hiển thị.")
+  .max(50, "Tên hiển thị tối đa 50 ký tự.");
+
 export const signUpSchema = z
   .object({
-    displayName: z
-      .string()
-      .trim()
-      .min(1, "Vui lòng nhập tên hiển thị.")
-      .max(50, "Tên hiển thị tối đa 50 ký tự."),
+    displayName: displayNameSchema,
     email,
     password: newPassword,
     confirmPassword: z.string(),

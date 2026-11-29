@@ -18,6 +18,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Công việc & tiến độ | Danh sách việc, đổi trạng thái, dashboard % hoàn thành | ✅ Xong |
 | Nhắc nhở | Thông báo trên trình duyệt khi tab STAYON đang mở | ✅ Xong |
 | Chế độ tập trung | Luật chặn web theo khung giờ, Chrome Extension, phiên tập trung Pomodoro | ✅ Xong |
+| Cài đặt | Đổi tên hiển thị và múi giờ | ✅ Xong |
 
 ## Tech stack
 
