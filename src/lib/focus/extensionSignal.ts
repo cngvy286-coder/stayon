@@ -20,3 +20,33 @@ export function isRulesChangedSignal(data: unknown): boolean {
     message.source === RULES_CHANGED_SIGNAL.source && message.type === RULES_CHANGED_SIGNAL.type
   );
 }
+
+/*
+ * "Is the extension here?" The page asks with a ping; the content script answers with a pong
+ * carrying only the extension version. Used to hide the "install the extension" banner.
+ */
+export const EXTENSION_PING = { source: "stayon-web", type: "extension-ping" } as const;
+const PONG = { source: "stayon-extension", type: "extension-pong" } as const;
+
+export function pingExtension(): void {
+  if (typeof window === "undefined") return;
+  window.postMessage(EXTENSION_PING, window.location.origin);
+}
+
+export function isExtensionPing(data: unknown): boolean {
+  if (typeof data !== "object" || data === null) return false;
+  const message = data as Record<string, unknown>;
+  return message.source === EXTENSION_PING.source && message.type === EXTENSION_PING.type;
+}
+
+export function extensionPong(version: string) {
+  return { ...PONG, version };
+}
+
+/** The extension's answer, or null if `data` is something else. */
+export function readExtensionPong(data: unknown): { version: string } | null {
+  if (typeof data !== "object" || data === null) return null;
+  const message = data as Record<string, unknown>;
+  if (message.source !== PONG.source || message.type !== PONG.type) return null;
+  return { version: typeof message.version === "string" ? message.version : "" };
+}

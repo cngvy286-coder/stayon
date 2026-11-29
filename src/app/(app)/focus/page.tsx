@@ -3,11 +3,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { AddRuleButton } from "@/components/focus/AddRuleButton";
+import { ExtensionStatus } from "@/components/focus/ExtensionStatus";
 import { RuleList } from "@/components/focus/RuleList";
-import { Icon } from "@/components/ui/Icon";
 import { getBlockRules } from "@/lib/data/blockRules";
 import { getUserTimezone } from "@/lib/data/events";
-import { EXTENSION_GUIDE_URL } from "@/lib/focus/extensionGuide";
 
 export const metadata: Metadata = { title: "Tập trung" };
 
@@ -24,22 +23,8 @@ export default function FocusPage() {
         <AddRuleButton />
       </div>
 
-      <p className="flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
-        <Icon name="shield" className="mt-0.5 size-4 shrink-0 text-sky-600" />
-        <span>
-          Trang này lưu các luật chặn của bạn. Để <b>chặn thật</b> trên Chrome, hãy cài tiện ích{" "}
-          <b>STAYON Focus</b> và đăng nhập cùng tài khoản: tiện ích tự đọc các luật đang bật ở đây
-          (cập nhật ngay khi bạn đổi luật).{" "}
-          <a
-            href={EXTENSION_GUIDE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline"
-          >
-            Cách cài tiện ích
-          </a>
-        </span>
-      </p>
+      {/* Install banner, or "đang hoạt động" when the STAYON Focus extension answers. */}
+      <ExtensionStatus />
 
       {/* The list depends on the signed-in user and the current time. */}
       <Suspense fallback={<RuleListSkeleton />}>
