@@ -19,3 +19,18 @@ export async function getBlockRules(): Promise<BlockRule[]> {
   }
   return (data ?? []) as BlockRule[];
 }
+
+/** Whether the user has at least one rule switched on (to remind them before a focus session). */
+export async function hasEnabledBlockRules(): Promise<boolean> {
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("block_rules")
+    .select("id")
+    .eq("enabled", true)
+    .limit(1);
+
+  if (error) {
+    throw new Error(`Could not load block rules: ${error.message}`);
+  }
+  return (data ?? []).length > 0;
+}

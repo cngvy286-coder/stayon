@@ -21,13 +21,15 @@ type TaskBoardProps = {
   /** Server time (ISO) used for deadline labels, so server and client render the same text. */
   nowIso: string;
   timeZone: string;
+  /** Whether the user has a block rule switched on (focus sessions remind them otherwise). */
+  hasEnabledRules?: boolean;
 };
 
 /**
  * The three status columns. A status change moves the task immediately (optimistic update)
  * while the Server Action saves it; on failure the task goes back and an error is shown.
  */
-export function TaskBoard({ tasks, nowIso, timeZone }: TaskBoardProps) {
+export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: TaskBoardProps) {
   const now = new Date(nowIso);
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
@@ -79,6 +81,7 @@ export function TaskBoard({ tasks, nowIso, timeZone }: TaskBoardProps) {
                     task={task}
                     now={now}
                     timeZone={timeZone}
+                    hasEnabledRules={hasEnabledRules}
                     onStatusChange={(next) => changeStatus(task.id, next)}
                   />
                 ))}

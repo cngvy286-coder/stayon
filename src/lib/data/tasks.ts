@@ -1,3 +1,4 @@
+import { taskIdSchema } from "@/lib/validation/task";
 import type { Task } from "@/types/task";
 
 import { requireUser } from "./events";
@@ -23,4 +24,20 @@ export async function getTasks(now: Date): Promise<Task[]> {
     throw new Error(`Could not load tasks: ${error.message}`);
   }
   return (data ?? []) as Task[];
+}
+
+/** One of the user's tasks, or null if it doesn't exist or belongs to someone else (RLS). */
+export async function getTask(id: string): Promise<Task | null> {
+  if (!taskIdSchema.safeParse(id).success) return null;
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("tasks")
+    .select(TASK_COLUMNS)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Could not load task: ${error.message}`);
+  }
+  return (data as Task | null) ?? null;
 }

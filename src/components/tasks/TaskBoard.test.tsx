@@ -14,6 +14,10 @@ const { setTaskStatus, updateTask, deleteTask } = vi.hoisted(() => ({
 }));
 vi.mock("@/app/(app)/tasks/actions", () => ({ setTaskStatus, updateTask, deleteTask }));
 
+// "▶ Tập trung" navigates with the App Router.
+const router = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
+
 const VN = "Asia/Ho_Chi_Minh";
 const NOW = "2026-11-28T03:00:00.000Z"; // 10:00 in Vietnam
 
@@ -165,5 +169,17 @@ describe("TaskBoard edit and delete", () => {
       () => expect(screen.queryByRole("heading", { name: "Sửa việc" })).not.toBeInTheDocument(),
       { timeout: 3000 },
     );
+  });
+});
+
+describe("TaskBoard focus button", () => {
+  it("offers ▶ Tập trung on open tasks only, and opens the focus screen", async () => {
+    const user = userEvent.setup();
+    const done: Task = { ...reading, status: "done", completed_at: NOW };
+    render(<TaskBoard tasks={[report, done]} nowIso={NOW} timeZone={VN} hasEnabledRules />);
+
+    expect(screen.queryByRole("button", { name: "Tập trung: Đọc sách" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Tập trung: Nộp báo cáo" }));
+    expect(router.push).toHaveBeenCalledWith(`/tasks/${report.id}/focus`);
   });
 });
