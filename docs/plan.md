@@ -86,6 +86,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 |---|---|---|---|---|
 | 7.1 | ~~Đăng nhập 2 lớp~~ — **❌ Đã hủy 29/11/2026** (giữ đăng nhập bằng mật khẩu; xem `docs/tasks/7.1.md`) | L | `supabase/migrations/*` (dọn database) | Database về như trước 7.1 |
 
+## Giai đoạn 8 — Tài khoản (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 8.1 | Trang Cài đặt: đổi tên hiển thị và múi giờ | M | `src/app/(app)/settings/*`, `src/components/settings/*` | Đổi tên / múi giờ, lưu được; lịch, việc, lời chào dùng giá trị mới |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash
