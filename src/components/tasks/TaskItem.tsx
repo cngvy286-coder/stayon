@@ -8,12 +8,14 @@ import { dueLabel } from "@/lib/tasks/dueLabel";
 import { TASK_STATUSES, type Task, type TaskStatus } from "@/types/task";
 
 import { EditTaskModal } from "./EditTaskModal";
+import { StartFocusButton } from "./StartFocusButton";
 import { PRIORITY_STYLES, STATUS_LABELS } from "./taskLabels";
 
 type TaskItemProps = {
   task: Task;
   now: Date;
   timeZone: string;
+  hasEnabledRules: boolean;
   onStatusChange: (status: TaskStatus) => void;
 };
 
@@ -22,8 +24,9 @@ type TaskItemProps = {
  * - round checkbox to mark done / not done
  * - title (opens the edit modal), priority badge, deadline (red when overdue), note
  * - status select to move it to any group
+ * - "▶ Tập trung" (not for done tasks) to open a focus session
  */
-export function TaskItem({ task, now, timeZone, onStatusChange }: TaskItemProps) {
+export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange }: TaskItemProps) {
   const [editing, setEditing] = useState(false);
   const closeEditor = useCallback(() => setEditing(false), []);
   const priority = PRIORITY_STYLES[task.priority];
@@ -92,6 +95,15 @@ export function TaskItem({ task, now, timeZone, onStatusChange }: TaskItemProps)
             </span>
           )}
           {task.note && <span className="min-w-0 truncate text-ink-muted">{task.note}</span>}
+          {!done && (
+            <span className="ml-auto">
+              <StartFocusButton
+                taskId={task.id}
+                taskTitle={task.title}
+                hasEnabledRules={hasEnabledRules}
+              />
+            </span>
+          )}
         </div>
       </div>
 

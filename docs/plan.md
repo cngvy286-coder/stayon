@@ -66,6 +66,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 5.2 | Trang quản lý luật chặn (thêm/sửa/xóa/bật-tắt) | M | `src/app/(app)/focus/*` | CRUD hoạt động |
 | 5.3 | Chrome Extension MV3: đăng nhập, đồng bộ luật, chặn bằng `declarativeNetRequest` theo khung giờ | L | `extension/*` | Trong khung giờ, mở domain bị chặn sẽ hiện trang "Đang tập trung" |
 | 5.4 | Hướng dẫn cài extension ở chế độ Developer (Load unpacked) | S | `docs/extension.md` | Làm theo được từng bước |
+| 5.5 | Phiên tập trung: nút ▶ từ việc cần làm, Pomodoro, toàn màn hình | L | `src/app/(app)/tasks/[id]/focus/*`, `src/components/focus-session/*` | Bấm ▶ mở màn hình tập trung; đồng hồ 25/5 chạy đúng |
 
 ## Giai đoạn 6 — Triển khai (chỉ làm khi bạn đồng ý)
 

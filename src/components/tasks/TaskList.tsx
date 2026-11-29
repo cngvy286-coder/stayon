@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 
+import { hasEnabledBlockRules } from "@/lib/data/blockRules";
 import { getUserTimezone } from "@/lib/data/events";
 import { getTasks } from "@/lib/data/tasks";
 
@@ -12,7 +13,7 @@ export async function TaskList() {
   await connection();
   const timeZone = await getUserTimezone();
   const now = new Date();
-  const tasks = await getTasks(now);
+  const [tasks, hasEnabledRules] = await Promise.all([getTasks(now), hasEnabledBlockRules()]);
 
   if (tasks.length === 0) {
     return (
@@ -22,5 +23,12 @@ export async function TaskList() {
     );
   }
 
-  return <TaskBoard tasks={tasks} nowIso={now.toISOString()} timeZone={timeZone} />;
+  return (
+    <TaskBoard
+      tasks={tasks}
+      nowIso={now.toISOString()}
+      timeZone={timeZone}
+      hasEnabledRules={hasEnabledRules}
+    />
+  );
 }
