@@ -100,6 +100,8 @@ Tiện ích đã build nằm trong thư mục **`extension/dist`**. Đây là th
 
 1. Bấm biểu tượng **STAYON Focus** trên thanh công cụ, rồi đăng nhập bằng **email và mật khẩu STAYON**.
    Popup hiện email của bạn và số luật đang bật.
+   Trên trang **Tập trung** của STAYON, dải hướng dẫn cài tiện ích được thay bằng dòng
+   **"✓ Tiện ích STAYON Focus đang hoạt động trên trình duyệt này"**.
 2. Mở web STAYON, vào trang **Tập trung**, bấm **Thêm luật**:
    - Trang web cần chặn: `youtube.com`
    - Ngày: bấm **Mỗi ngày**
@@ -174,6 +176,7 @@ Mở `chrome://extensions`, tìm thẻ **STAYON Focus**:
 | `npm run build:extension` báo `Missing NEXT_PUBLIC_SUPABASE_URL…` | Chưa có `.env.local` hoặc thiếu biến | Làm lại [mục 1](#1-cần-chuẩn-bị). |
 | Build báo `Refusing to build: … SECRET key` | Dán nhầm secret key | Thay bằng **publishable key** `sb_publishable_...`. |
 | Sửa code / build lại mà tiện ích vẫn như cũ | Chưa tải lại tiện ích | Bấm **↻ Tải lại** ở `chrome://extensions` ([mục 5](#5-cập-nhật-khi-có-code-mới)). |
+| Trang Tập trung vẫn hiện dải "hãy cài tiện ích" dù đã cài | Tiện ích bản cũ (trước 0.2.0), đang tắt, hoặc tab mở trước khi cài | Build lại, bấm **↻ Tải lại**, rồi **F5** trang Tập trung. |
 | Đổi luật trên web mà phải chờ mới chặn | Tab STAYON mở từ trước khi cài / tải lại tiện ích | Bấm **F5** ở tab STAYON. |
 | Lỗi "Manifest file is missing or unreadable" khi cài | Chọn nhầm thư mục | Chọn đúng **`extension/dist`** (sau khi đã build). |
 | Thấy file `extension/dist.crx` và `.pem` | Đã bấm **Đóng gói tiện ích** | Không cần, xóa được. Hai file này không được đưa lên Git. |
