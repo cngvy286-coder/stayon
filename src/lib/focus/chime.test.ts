@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { playChime } from "./chime";
+import { CHIME_MS, CHIME_REPEATS, playChime } from "./chime";
 
 /** Just enough of the Web Audio API to see what the chime creates. */
 function fakeContext() {
@@ -34,13 +34,17 @@ afterEach(() => {
 });
 
 describe("playChime", () => {
-  it("plays two notes and then frees the audio context", () => {
+  it("rings the two-note bell for 5–10 seconds, then frees the audio context", () => {
     const { ctx, oscillators } = fakeContext();
     playChime(() => ctx as unknown as AudioContext);
 
-    expect(oscillators).toHaveLength(2);
+    expect(CHIME_MS).toBeGreaterThanOrEqual(5000);
+    expect(CHIME_MS).toBeLessThanOrEqual(10_000);
+    expect(oscillators).toHaveLength(CHIME_REPEATS * 2);
     expect(oscillators.every((osc) => osc.start.mock.calls.length === 1)).toBe(true);
-    vi.advanceTimersByTime(2000);
+    vi.advanceTimersByTime(CHIME_MS);
+    expect(ctx.close).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(500);
     expect(ctx.close).toHaveBeenCalled();
   });
 
