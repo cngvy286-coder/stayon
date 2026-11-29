@@ -91,6 +91,8 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | # | Task | Size | File chính | Tiêu chí hoàn thành |
 |---|---|---|---|---|
 | 8.1 | Trang Cài đặt: đổi tên hiển thị và múi giờ | M | `src/app/(app)/settings/*`, `src/components/settings/*` | Đổi tên / múi giờ, lưu được; lịch, việc, lời chào dùng giá trị mới |
+| 8.2 | 👤 Gửi email qua Gmail SMTP (miễn phí) + mẫu thư tiếng Việt | S | `docs/email.md`, `supabase/templates/*` | Người dùng khác nhận được thư xác nhận / đặt lại mật khẩu bằng tiếng Việt |
+| 8.3 | Đổi mật khẩu trong Cài đặt (khi đang đăng nhập) | S | `src/app/(app)/settings/*` | Nhập mật khẩu hiện tại + mới, đổi được |
 
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 

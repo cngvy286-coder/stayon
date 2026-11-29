@@ -8,3 +8,5 @@ next-env.d.ts
 # Tài liệu: không tự format (CLAUDE.md, docs chỉ sửa khi được đồng ý; AGENTS.md do Next sinh ra)
 *.md
 extension/dist
+# Supabase email templates: pasted verbatim into the dashboard (Go template syntax must stay intact)
+supabase/templates
