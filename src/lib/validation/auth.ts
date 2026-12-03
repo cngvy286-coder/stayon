@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const email = z.email("Email không hợp lệ.");
 
-/** Rules for choosing a new password (sign-up and password reset). */
+/** Rules for choosing a new password (sign-up, password reset and change). */
 const newPassword = z
   .string()
   .min(8, "Mật khẩu cần ít nhất 8 ký tự.")
@@ -42,6 +42,19 @@ export const forgotPasswordSchema = z.object({ email });
 export const resetPasswordSchema = z
   .object({ password: newPassword, confirmPassword: z.string() })
   .refine(passwordsMatch.check, passwordsMatch.params);
+
+/** Cài đặt → Đổi mật khẩu: the current password proves it's really the account owner. */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Vui lòng nhập mật khẩu hiện tại."),
+    password: newPassword,
+    confirmPassword: z.string(),
+  })
+  .refine(passwordsMatch.check, passwordsMatch.params)
+  .refine((data) => data.password !== data.currentPassword, {
+    message: "Mật khẩu mới phải khác mật khẩu hiện tại.",
+    path: ["password"],
+  });
 
 export type SignInInput = z.infer<typeof signInSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;

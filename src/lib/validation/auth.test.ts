@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  changePasswordSchema,
   firstFieldErrors,
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -87,5 +88,45 @@ describe("signInSchema", () => {
     const errors = errorsOf(signInSchema, { email: "", password: "" });
     expect(errors.email).toBe("Email không hợp lệ.");
     expect(errors.password).toBe("Vui lòng nhập mật khẩu.");
+  });
+});
+
+describe("changePasswordSchema", () => {
+  const valid = {
+    currentPassword: "matkhaucu1",
+    password: "matkhaumoi2",
+    confirmPassword: "matkhaumoi2",
+  };
+  const errorsOf = (input: Record<string, string>) => {
+    const result = changePasswordSchema.safeParse(input);
+    return result.success ? {} : firstFieldErrors(result.error);
+  };
+
+  it("accepts a valid change", () => {
+    expect(changePasswordSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("requires the current password", () => {
+    expect(errorsOf({ ...valid, currentPassword: "" })).toEqual({
+      currentPassword: "Vui lòng nhập mật khẩu hiện tại.",
+    });
+  });
+
+  it("applies the sign-up rules to the new password", () => {
+    expect(errorsOf({ ...valid, password: "chiconchu", confirmPassword: "chiconchu" })).toEqual({
+      password: "Mật khẩu cần có ít nhất 1 chữ số.",
+    });
+  });
+
+  it("requires the new passwords to match", () => {
+    expect(errorsOf({ ...valid, confirmPassword: "matkhaumoi3" })).toEqual({
+      confirmPassword: "Mật khẩu nhập lại không khớp.",
+    });
+  });
+
+  it("rejects a new password equal to the current one", () => {
+    expect(errorsOf({ ...valid, password: "matkhaucu1", confirmPassword: "matkhaucu1" })).toEqual({
+      password: "Mật khẩu mới phải khác mật khẩu hiện tại.",
+    });
   });
 });
