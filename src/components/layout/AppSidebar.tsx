@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 
-import { signOut } from "@/app/(auth)/actions";
 import { Icon } from "@/components/ui/Icon";
 
 import { Logo } from "./Logo";
 import { APP_NAV_ITEMS } from "./navItems";
+import { SignOutButton } from "./SignOutButton";
 
 const itemBase =
   "flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium";
@@ -78,15 +78,9 @@ function NavList({ pathname }: { pathname: string | null }) {
         );
       })}
       <li className="md:mt-auto md:pb-2">
-        <form action={signOut}>
-          <button
-            type="submit"
-            className={`${itemBase} w-full text-ink-muted transition-colors hover:bg-rose-50 hover:text-rose-700`}
-          >
-            <Icon name="logOut" />
-            Đăng xuất
-          </button>
-        </form>
+        <SignOutButton
+          className={`${itemBase} w-full text-ink-muted transition-colors hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60`}
+        />
       </li>
     </ul>
   );

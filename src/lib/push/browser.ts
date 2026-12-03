@@ -57,3 +57,30 @@ export function urlBase64ToUint8Array(base64Url: string): Uint8Array<ArrayBuffer
   for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
   return bytes;
 }
+
+/**
+ * Sign-out helper (Task 4.4): stop push on this browser and return its endpoint so the
+ * server can forget the device too. Never throws and never waits longer than `timeoutMs`:
+ * returns null when push isn't on, isn't supported, fails, or takes too long.
+ */
+export async function releasePushSubscription(timeoutMs = 3000): Promise<string | null> {
+  const release = async () => {
+    if (!("serviceWorker" in navigator)) return null;
+    const registration = await navigator.serviceWorker.getRegistration("/");
+    const subscription = await registration?.pushManager?.getSubscription();
+    if (!subscription) return null;
+    const endpoint = subscription.endpoint;
+    await subscription.unsubscribe();
+    return endpoint;
+  };
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), timeoutMs);
+  });
+  try {
+    return await Promise.race([release().catch(() => null), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}

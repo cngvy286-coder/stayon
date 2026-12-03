@@ -57,6 +57,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 4.1 | Thêm trường `remind_before_minutes` cho events/tasks | S | migration + form | Chọn được "nhắc trước 5/15/30 phút" |
 | 4.2 | Xin quyền thông báo + nhắc bằng Notifications API khi tab đang mở | M | `hooks/useReminders.ts` | Thông báo hiện đúng giờ |
 | 4.3 | 👤 Web Push: nhắc cả khi đã đóng STAYON (Service Worker, Supabase cron mỗi phút, iPhone qua Màn hình chính) | L | `public/sw.js`, `src/app/api/push/*`, `src/lib/push/*`, `supabase/migrations/*`, `docs/push.md` | Đóng hết tab vẫn nhận thông báo đúng giờ (trễ ≤ 1 phút), mỗi nhắc 1 lần |
+| 4.4 | Đăng xuất thì máy đó tự tắt thông báo Web Push | S | `src/components/layout/*`, `src/app/(auth)/actions.ts` | Đăng xuất xong, máy đó không còn nhận nhắc của tài khoản vừa thoát |
 
 ## Giai đoạn 5 — Kiểm soát truy cập website (Focus)
 

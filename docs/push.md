@@ -99,7 +99,7 @@ Hai giá trị nằm trong **Vault** (mã hóa) của Supabase, **không** nằm
 
 **Android (Chrome):** giống máy tính.
 
-Mỗi thiết bị bật riêng. Bấm **Tắt trên thiết bị này** để thôi nhận.
+Mỗi thiết bị bật riêng. Bấm **Tắt trên thiết bị này** (hoặc **Đăng xuất**) để thôi nhận.
 
 ## Kiểm tra
 
@@ -137,5 +137,6 @@ select status_code, content, created from net._http_response order by created de
 - Nhắc có thể **trễ tới ~1 phút** (cron chạy mỗi phút). Nhắc trễ hơn 10 phút (máy chủ lỗi) thì bỏ qua, không gửi muộn.
 - Khi tab STAYON đang mở, thông báo push và thông báo trong trang dùng chung `tag`, nên chỉ hiện 1 cái.
 - Thiết bị đã gỡ / hết hạn thì máy chủ tự xóa.
+- Bấm **Đăng xuất** thì **máy đó** tự thôi nhận thông báo (các máy khác của bạn vẫn nhận).
+  Đăng nhập lại thì vào **Cài đặt → Thông báo** bật lại nếu muốn.
 - Dùng chung trình duyệt với người khác: người **bật sau cùng** trên trình duyệt đó sẽ nhận thông báo.
-  Đăng xuất **không** tự tắt thông báo; hãy bấm **Tắt trên thiết bị này** trước khi đăng xuất trên máy dùng chung.
