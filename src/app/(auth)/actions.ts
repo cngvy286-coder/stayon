@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { authErrorMessage } from "@/lib/auth/errors";
 import { safeNextPath } from "@/lib/auth/routes";
 import { createClient } from "@/lib/supabase/server";
+import { pushEndpointSchema } from "@/lib/validation/push";
 import {
   type FieldErrors,
   firstFieldErrors,
@@ -88,8 +89,23 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   };
 }
 
-export async function signOut() {
+/**
+ * Sign out. `pushEndpoint` (sent by SignOutButton, Task 4.4) is this browser's push device:
+ * it is removed while the user is still signed in, because RLS only lets users delete their
+ * own devices. Failing to remove it never blocks signing out.
+ */
+export async function signOut(formData?: FormData) {
   const supabase = await createClient();
+
+  const endpoint = pushEndpointSchema.safeParse(formData?.get("pushEndpoint"));
+  if (endpoint.success) {
+    const { error } = await supabase
+      .from("push_subscriptions")
+      .delete()
+      .eq("endpoint", endpoint.data);
+    if (error) console.error("signOut: could not remove push device:", error.code);
+  }
+
   await supabase.auth.signOut();
   redirect("/login");
 }
