@@ -55,6 +55,9 @@ Mỗi lần merge vào `main`, Vercel tự build và cập nhật bản producti
 3. Trên Supabase → **Authentication → URL Configuration**: đặt **Site URL** là địa chỉ Vercel và thêm
    `https://<địa-chỉ-vercel>/**`, `http://localhost:3000/**` vào **Redirect URLs**.
 4. Chạy các file trong `supabase/migrations/` theo thứ tự (SQL Editor) cho một project Supabase mới.
+5. **Email** (xác nhận đăng ký, đặt lại mật khẩu): nối Gmail SMTP miễn phí và dán mẫu thư tiếng Việt
+   trong `supabase/templates/`. Hướng dẫn từng bước: **[docs/email.md](docs/email.md)**.
+   Link trong thư đi qua `/auth/confirm` (`token_hash`) nên mở được trên mọi máy / trình duyệt.
 
 ## Chrome Extension (STAYON Focus)
 
