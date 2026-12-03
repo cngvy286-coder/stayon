@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   },
   description:
     "Lập thời khóa biểu, nhắc việc đúng lúc, theo dõi tiến độ và chặn website gây xao nhãng theo khung giờ.",
+  // Opened from the iPhone home screen it runs as its own app (needed for push, Task 4.3).
+  appleWebApp: { capable: true, title: "STAYON", statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -16,9 +16,9 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Đăng ký / đăng nhập | Supabase Auth, xác nhận email, quên mật khẩu, bảo vệ route | ✅ Xong |
 | Thời khóa biểu | Lịch tuần, thêm / sửa / xóa, lịch lặp lại hàng tuần | ✅ Xong |
 | Công việc & tiến độ | Danh sách việc, đổi trạng thái, dashboard % hoàn thành | ✅ Xong |
-| Nhắc nhở | Thông báo trên trình duyệt khi tab STAYON đang mở | ✅ Xong |
+| Nhắc nhở | Thông báo trên trình duyệt; Web Push nhắc cả khi đã đóng STAYON (iPhone: thêm vào Màn hình chính) | ✅ Xong |
 | Chế độ tập trung | Luật chặn web theo khung giờ, Chrome Extension, phiên tập trung Pomodoro | ✅ Xong |
-| Cài đặt | Đổi tên hiển thị và múi giờ | ✅ Xong |
+| Cài đặt | Đổi tên hiển thị, múi giờ, mật khẩu; bật thông báo trên từng thiết bị | ✅ Xong |
 
 ## Tech stack
 
@@ -58,6 +58,8 @@ Mỗi lần merge vào `main`, Vercel tự build và cập nhật bản producti
 5. **Email** (xác nhận đăng ký, đặt lại mật khẩu): nối Gmail SMTP miễn phí và dán mẫu thư tiếng Việt
    trong `supabase/templates/`. Hướng dẫn từng bước: **[docs/email.md](docs/email.md)**.
    Link trong thư đi qua `/auth/confirm` (`token_hash`) nên mở được trên mọi máy / trình duyệt.
+6. **Nhắc nhở khi đã đóng STAYON** (Web Push): khóa VAPID, Supabase secret key, cron mỗi phút.
+   Hướng dẫn từng bước: **[docs/push.md](docs/push.md)**.
 
 ## Chrome Extension (STAYON Focus)
 
