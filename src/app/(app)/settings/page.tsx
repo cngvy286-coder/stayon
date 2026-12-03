@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { ChangePasswordForm } from "@/components/settings/ChangePasswordForm";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { getProfile } from "@/lib/data/profile";
 import { timezoneOptions } from "@/lib/utils/timezones";
@@ -27,6 +28,8 @@ export default function SettingsPage() {
       >
         <ProfileLoader />
       </Suspense>
+
+      <ChangePasswordForm />
     </div>
   );
 }

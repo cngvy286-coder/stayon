@@ -14,6 +14,8 @@ const MESSAGES: Record<string, string> = {
   over_request_rate_limit: "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.",
   signup_disabled: "Hiện tạm thời không thể đăng ký tài khoản mới.",
   email_address_invalid: "Email không hợp lệ.",
+  // "Secure password change" on in Supabase and the sign-in is older than 24 hours.
+  reauthentication_needed: "Vì an toàn, hãy đăng xuất rồi đăng nhập lại, sau đó đổi mật khẩu ngay.",
 };
 
 export const GENERIC_AUTH_ERROR = "Có lỗi xảy ra. Vui lòng thử lại.";
