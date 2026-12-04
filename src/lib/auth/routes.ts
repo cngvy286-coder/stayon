@@ -6,6 +6,7 @@ export const PROTECTED_PREFIXES = [
   "/reminders",
   "/focus",
   "/settings",
+  "/stats",
   // Needs the temporary session created by the password-reset email link.
   "/reset-password",
 ] as const;
