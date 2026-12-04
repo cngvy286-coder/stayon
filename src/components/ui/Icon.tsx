@@ -29,6 +29,7 @@ const paths = {
     </>
   ),
   settings: <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />,
+  chart: <path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9" />,
   arrowRight: <path d="M5 12h14M12 5l7 7-7 7" />,
   logOut: (
     <>

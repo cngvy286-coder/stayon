@@ -8,6 +8,7 @@ describe("getAuthRedirect", () => {
     expect(getAuthRedirect("/schedule/week", "?d=2", false)).toBe(
       "/login?next=%2Fschedule%2Fweek%3Fd%3D2",
     );
+    expect(getAuthRedirect("/stats", "", false)).toBe("/login?next=%2Fstats");
   });
 
   it("lets signed-out users see public and auth pages", () => {

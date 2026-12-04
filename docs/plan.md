@@ -95,6 +95,13 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 8.2 | 👤 Gửi email qua Gmail SMTP (miễn phí) + mẫu thư tiếng Việt | S | `docs/email.md`, `supabase/templates/*` | Người dùng khác nhận được thư xác nhận / đặt lại mật khẩu bằng tiếng Việt |
 | 8.3 | Đổi mật khẩu trong Cài đặt (khi đang đăng nhập) | S | `src/app/(app)/settings/*` | Nhập mật khẩu hiện tại + mới, đổi được |
 
+## Giai đoạn 9 — Thống kê (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 9.1 | Trang Thống kê: việc hoàn thành theo ngày / tuần, tỉ lệ đúng hạn, chuỗi ngày | M | `src/app/(app)/stats/*`, `src/components/stats/*`, `src/lib/stats/*` | Xem được biểu đồ 7 ngày / 8 tuần, số liệu khớp danh sách việc |
+| 9.2 | 👤 Ghi thời gian tập trung (Pomodoro) và thêm vào Thống kê | M | `supabase/migrations/*`, `src/components/focus-session/*`, `src/lib/stats/*` | Xong một phiên làm việc thì số phút tập trung tăng đúng |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

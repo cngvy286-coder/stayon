@@ -36,6 +36,7 @@ describe("AppSidebar", () => {
     );
     expect(screen.getByRole("link", { name: "Công việc" })).toHaveAttribute("href", "/tasks");
     expect(screen.getByRole("link", { name: "Tập trung" })).toHaveAttribute("href", "/focus");
+    expect(screen.getByRole("link", { name: "Thống kê" })).toHaveAttribute("href", "/stats");
   });
 
   it("has a sign-out button that submits a form", () => {

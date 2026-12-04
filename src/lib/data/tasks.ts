@@ -1,3 +1,4 @@
+import type { StatsTask } from "@/lib/stats/taskStats";
 import { taskIdSchema } from "@/lib/validation/task";
 import type { Task } from "@/types/task";
 
@@ -24,6 +25,25 @@ export async function getTasks(now: Date): Promise<Task[]> {
     throw new Error(`Could not load tasks: ${error.message}`);
   }
   return (data ?? []) as Task[];
+}
+
+/**
+ * What the Thống kê page needs (Task 9.1): tasks completed since `since`, plus open tasks that
+ * are already overdue at `now`. Only the four columns the statistics use. RLS keeps it to the user.
+ */
+export async function getTaskStats(since: Date, now: Date): Promise<StatsTask[]> {
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("tasks")
+    .select("status, priority, due_at, completed_at")
+    .or(
+      `completed_at.gte.${since.toISOString()},and(status.neq.done,due_at.lt.${now.toISOString()})`,
+    );
+
+  if (error) {
+    throw new Error(`Could not load task statistics: ${error.message}`);
+  }
+  return (data ?? []) as StatsTask[];
 }
 
 /** One of the user's tasks, or null if it doesn't exist or belongs to someone else (RLS). */
