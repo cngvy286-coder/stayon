@@ -8,6 +8,7 @@ import { parseTimeToMinutes, zonedTimeToUtc } from "@/lib/utils/date";
 import { type FieldErrors, firstFieldErrors } from "@/lib/validation/auth";
 import { focusSessionSchema } from "@/lib/validation/focusSession";
 import { taskFormSchema, taskIdSchema, taskStatusSchema } from "@/lib/validation/task";
+import { MAX_TASK_STEPS, addTaskStepSchema, taskStepIdSchema } from "@/lib/validation/taskStep";
 import type { TaskStatus } from "@/types/task";
 
 export type TaskFormState = {
@@ -184,5 +185,84 @@ export async function recordFocusSession(
     console.error("recordFocusSession failed:", error.code, error.message);
     return { ok: false, message: FOCUS_SAVE_ERROR };
   }
+  return { ok: true };
+}
+
+const STEP_NOT_FOUND = "Không tìm thấy bước này. Có thể bước đã bị xóa.";
+const STEP_LIMIT = `Mỗi việc có tối đa ${MAX_TASK_STEPS} bước.`;
+
+/**
+ * Add a checklist step at the end of one of the user's tasks (Task 10.1). The database numbers
+ * the step and refuses more than 20; RLS only accepts the user's own task.
+ */
+export async function addTaskStep(taskId: string, title: string): Promise<TaskActionResult> {
+  const parsed = addTaskStepSchema.safeParse({ taskId, title });
+  if (!parsed.success) {
+    const titleIssue = parsed.error.issues.find((issue) => issue.path[0] === "title");
+    return { ok: false, message: titleIssue?.message ?? NOT_FOUND };
+  }
+
+  // Verifies the user is signed in before touching the database.
+  await getUserTimezone();
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("task_steps")
+    .insert({ task_id: parsed.data.taskId, title: parsed.data.title });
+
+  if (error) {
+    if (error.message.includes("task_steps_limit")) return { ok: false, message: STEP_LIMIT };
+    // RLS refuses a task that isn't the user's (or no longer exists).
+    if (error.code === "42501" || error.code === "23503") return { ok: false, message: NOT_FOUND };
+    console.error("addTaskStep failed:", error.code, error.message);
+    return { ok: false, message: "Không thêm được bước. Vui lòng thử lại." };
+  }
+
+  refresh();
+  return { ok: true };
+}
+
+/** Tick or untick a step. Only the "done" column can be changed. */
+export async function toggleTaskStep(stepId: string, done: boolean): Promise<TaskActionResult> {
+  if (!taskStepIdSchema.safeParse(stepId).success || typeof done !== "boolean") {
+    return { ok: false, message: STEP_NOT_FOUND };
+  }
+
+  await getUserTimezone();
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("task_steps")
+    .update({ done })
+    .eq("id", stepId)
+    .select("id");
+
+  if (error) {
+    console.error("toggleTaskStep failed:", error.code, error.message);
+    return { ok: false, message: "Không lưu được bước. Vui lòng thử lại." };
+  }
+  if (!data || data.length === 0) return { ok: false, message: STEP_NOT_FOUND };
+
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteTaskStep(stepId: string): Promise<TaskActionResult> {
+  if (!taskStepIdSchema.safeParse(stepId).success) {
+    return { ok: false, message: STEP_NOT_FOUND };
+  }
+
+  await getUserTimezone();
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("task_steps").delete().eq("id", stepId).select("id");
+
+  if (error) {
+    console.error("deleteTaskStep failed:", error.code, error.message);
+    return { ok: false, message: "Không xóa được bước. Vui lòng thử lại." };
+  }
+  if (!data || data.length === 0) return { ok: false, message: STEP_NOT_FOUND };
+
+  refresh();
   return { ok: true };
 }
