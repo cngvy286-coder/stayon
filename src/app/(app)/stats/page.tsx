@@ -4,7 +4,9 @@ import { Suspense } from "react";
 
 import { StatsView } from "@/components/stats/StatsView";
 import { getUserTimezone } from "@/lib/data/events";
+import { getFocusSessions } from "@/lib/data/focusSessions";
 import { getTaskStats } from "@/lib/data/tasks";
+import { buildFocusStats } from "@/lib/stats/focusStats";
 import { buildTaskStats, statsStartKey } from "@/lib/stats/taskStats";
 import { startOfDayInZone, toDateKey } from "@/lib/utils/date";
 
@@ -15,7 +17,9 @@ export default function StatsPage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Thống kê</h1>
-        <p className="mt-1 text-ink-muted">Nhìn lại những việc bạn đã hoàn thành.</p>
+        <p className="mt-1 text-ink-muted">
+          Nhìn lại những việc bạn đã hoàn thành và thời gian bạn đã tập trung.
+        </p>
       </div>
 
       {/* Depends on the signed-in user and the current time. */}
@@ -31,9 +35,14 @@ async function StatsLoader() {
   const timeZone = await getUserTimezone();
   const now = new Date();
   const since = startOfDayInZone(statsStartKey(toDateKey(now, timeZone)), timeZone);
-  const tasks = await getTaskStats(since, now);
+  const [tasks, sessions] = await Promise.all([getTaskStats(since, now), getFocusSessions(since)]);
 
-  return <StatsView stats={buildTaskStats(tasks, now, timeZone)} />;
+  return (
+    <StatsView
+      stats={buildTaskStats(tasks, now, timeZone)}
+      focus={buildFocusStats(sessions, now, timeZone)}
+    />
+  );
 }
 
 function StatsSkeleton() {

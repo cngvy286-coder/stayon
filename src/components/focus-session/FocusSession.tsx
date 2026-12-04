@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
-import { setTaskStatus } from "@/app/(app)/tasks/actions";
+import { recordFocusSession, setTaskStatus } from "@/app/(app)/tasks/actions";
 import { Alert } from "@/components/ui/Alert";
 import { Icon } from "@/components/ui/Icon";
 import { useFullscreen } from "@/hooks/useFullscreen";
@@ -64,6 +64,7 @@ export function FocusSession({
   const { state, remaining, start, pause } = timer;
   const [error, setError] = useState<string | null>(null);
   const [finishing, startFinishing] = useTransition();
+  const [saveNote, setSaveNote] = useState<string | null>(null);
 
   // Starting a session means working on the task now.
   const markedDoing = useRef(false);
@@ -79,6 +80,12 @@ export function FocusSession({
     if (state.finishedCount === announced.current || !state.lastFinished) return;
     announced.current = state.finishedCount;
     chime();
+    // A finished focus phase counts towards Thống kê (Task 9.2). Breaks don't.
+    if (state.lastFinished === "focus") {
+      void recordFocusSession(task.id, durations.focus)
+        .then((result) => setSaveNote(result.ok ? null : result.message))
+        .catch(() => setSaveNote("Chưa lưu được phiên tập trung này vào Thống kê."));
+    }
     const message = phaseEndMessage(state.lastFinished, state.phase, durations);
     if ("Notification" in window && Notification.permission === "granted") {
       try {
@@ -87,7 +94,7 @@ export function FocusSession({
         // Some browsers only allow notifications from a service worker; the chime is enough.
       }
     }
-  }, [state.finishedCount, state.lastFinished, state.phase, durations, chime]);
+  }, [state.finishedCount, state.lastFinished, state.phase, durations, chime, task.id]);
 
   // Time left in the tab title, so it is visible from other tabs.
   useEffect(() => {
@@ -204,6 +211,11 @@ export function FocusSession({
             onReset={timer.reset}
           />
 
+          {saveNote && (
+            <p aria-live="polite" className="text-sm text-amber-200">
+              {saveNote} Đồng hồ vẫn chạy bình thường.
+            </p>
+          )}
           {error && (
             <div className="w-full max-w-md text-ink">
               <Alert tone="error">{error}</Alert>
