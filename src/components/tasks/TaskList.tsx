@@ -13,7 +13,10 @@ export async function TaskList() {
   await connection();
   const timeZone = await getUserTimezone();
   const now = new Date();
-  const [tasks, hasEnabledRules] = await Promise.all([getTasks(now), hasEnabledBlockRules()]);
+  const [tasks, hasEnabledRules] = await Promise.all([
+    getTasks(now, { withSteps: true }),
+    hasEnabledBlockRules(),
+  ]);
 
   if (tasks.length === 0) {
     return (

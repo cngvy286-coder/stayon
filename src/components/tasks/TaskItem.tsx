@@ -9,6 +9,7 @@ import { TASK_STATUSES, type Task, type TaskStatus } from "@/types/task";
 
 import { EditTaskModal } from "./EditTaskModal";
 import { StartFocusButton } from "./StartFocusButton";
+import { TaskSteps } from "./TaskSteps";
 import { PRIORITY_STYLES, STATUS_LABELS } from "./taskLabels";
 
 type TaskItemProps = {
@@ -25,6 +26,7 @@ type TaskItemProps = {
  * - title (opens the edit modal), priority badge, deadline (red when overdue), note
  * - status select to move it to any group
  * - "▶ Tập trung" (not for done tasks) to open a focus session
+ * - the checklist ("2/5 bước"), when the board loaded the steps
  */
 export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange }: TaskItemProps) {
   const [editing, setEditing] = useState(false);
@@ -105,6 +107,8 @@ export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange 
             </span>
           )}
         </div>
+
+        {task.steps && <TaskSteps taskId={task.id} taskTitle={task.title} steps={task.steps} />}
       </div>
 
       <EditTaskModal task={task} timeZone={timeZone} open={editing} onClose={closeEditor} />

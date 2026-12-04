@@ -102,6 +102,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 9.1 | Trang Thống kê: việc hoàn thành theo ngày / tuần, tỉ lệ đúng hạn, chuỗi ngày | M | `src/app/(app)/stats/*`, `src/components/stats/*`, `src/lib/stats/*` | Xem được biểu đồ 7 ngày / 8 tuần, số liệu khớp danh sách việc |
 | 9.2 | 👤 Ghi thời gian tập trung (Pomodoro) và thêm vào Thống kê | M | `supabase/migrations/*`, `src/components/focus-session/*`, `src/lib/stats/*` | Xong một phiên làm việc thì số phút tập trung tăng đúng |
 
+## Giai đoạn 10 — Công việc nâng cao (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 10.1 | 👤 Việc con (checklist): chia một việc thành các bước nhỏ | M | `supabase/migrations/*`, `src/components/tasks/*`, `src/app/(app)/tasks/actions.ts` | Thêm / tick / xóa bước trong một việc; việc hiện "2/5 bước" và thanh tiến độ |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

@@ -18,4 +18,14 @@ export type Task = {
   created_at: string;
   /** Minutes before due_at to remind the user; null = no reminder. */
   remind_before_minutes: number | null;
+  /** Checklist steps in order (Task 10.1). Only loaded for the task board. */
+  steps?: TaskStep[];
+};
+
+/** A row of public.task_steps as the task board reads it. */
+export type TaskStep = {
+  id: string;
+  title: string;
+  done: boolean;
+  position: number;
 };

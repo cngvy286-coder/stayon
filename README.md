@@ -20,6 +20,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Chế độ tập trung | Luật chặn web theo khung giờ, Chrome Extension, phiên tập trung Pomodoro | ✅ Xong |
 | Thống kê | Việc xong theo ngày / tuần, tỉ lệ đúng hạn, chuỗi ngày, theo mức ưu tiên | ✅ Xong |
 | Thời gian tập trung | Lưu mỗi phiên Pomodoro chạy hết giờ; Thống kê hiện phút tập trung hôm nay, tuần này, 7 ngày, 8 tuần | ✅ Xong |
+| Việc con (checklist) | Chia một việc thành tối đa 20 bước, tick từng bước, hiện "2/5 bước" + thanh tiến độ | ✅ Xong |
 | Cài đặt | Đổi tên hiển thị, múi giờ, mật khẩu; bật thông báo trên từng thiết bị | ✅ Xong |
 
 ## Tech stack
