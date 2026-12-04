@@ -5,8 +5,11 @@ import type { BlockRule } from "@/types/blockRule";
 
 import { DURATIONS_KEY, FocusSession } from "./FocusSession";
 
-const { setTaskStatus } = vi.hoisted(() => ({ setTaskStatus: vi.fn() }));
-vi.mock("@/app/(app)/tasks/actions", () => ({ setTaskStatus }));
+const { setTaskStatus, recordFocusSession } = vi.hoisted(() => ({
+  setTaskStatus: vi.fn(),
+  recordFocusSession: vi.fn(),
+}));
+vi.mock("@/app/(app)/tasks/actions", () => ({ setTaskStatus, recordFocusSession }));
 const router = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
@@ -51,6 +54,7 @@ const clock = () => screen.getByRole("timer");
 beforeEach(() => {
   setTaskStatus.mockReset();
   setTaskStatus.mockResolvedValue({ ok: true });
+  recordFocusSession.mockReset().mockResolvedValue({ ok: true });
   router.push.mockReset();
   localStorage.clear();
 });
@@ -113,6 +117,46 @@ describe("FocusSession", () => {
     expect(clock()).toHaveTextContent("05:00");
     // The break waits for the user.
     expect(screen.getByRole("button", { name: "Bắt đầu" })).toBeInTheDocument();
+  });
+
+  it("records a finished focus phase once, with its minutes", async () => {
+    vi.useFakeTimers({ now: new Date(NOW) });
+    localStorage.setItem(DURATIONS_KEY, JSON.stringify({ focus: 1, shortBreak: 1, longBreak: 15 }));
+    renderSession();
+
+    fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    await act(() => vi.advanceTimersByTimeAsync(61_000));
+    expect(recordFocusSession).toHaveBeenCalledTimes(1);
+    expect(recordFocusSession).toHaveBeenCalledWith(task.id, 1);
+
+    // The break that follows is not focus time.
+    fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    await act(() => vi.advanceTimersByTimeAsync(61_000));
+    expect(clock()).toHaveTextContent("01:00"); // back to a fresh focus phase
+    expect(recordFocusSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("doesn't record a skipped focus phase", () => {
+    renderSession();
+    fireEvent.click(screen.getByRole("button", { name: "Bỏ qua" }));
+    expect(recordFocusSession).not.toHaveBeenCalled();
+  });
+
+  it("says so when the focus phase couldn't be saved, and keeps going", async () => {
+    vi.useFakeTimers({ now: new Date(NOW) });
+    localStorage.setItem(DURATIONS_KEY, JSON.stringify({ focus: 1, shortBreak: 5, longBreak: 15 }));
+    recordFocusSession.mockResolvedValue({
+      ok: false,
+      message: "Chưa lưu được phiên tập trung này vào Thống kê.",
+    });
+    renderSession();
+
+    fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
+    await act(() => vi.advanceTimersByTimeAsync(61_000));
+    expect(
+      screen.getByText(/Chưa lưu được phiên tập trung này vào Thống kê. Đồng hồ vẫn chạy/),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Nghỉ ngắn")).toBeInTheDocument();
   });
 
   it("starts and pauses with the Space key", async () => {

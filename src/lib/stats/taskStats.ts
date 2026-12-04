@@ -1,16 +1,25 @@
-import { addDays, formatDayMonth, startOfWeek, toDateKey, weekdayLabel } from "@/lib/utils/date";
+import { addDays, toDateKey } from "@/lib/utils/date";
 import type { Task, TaskPriority } from "@/types/task";
+
+import {
+  type DayBar,
+  type PerDay,
+  type WeekBar,
+  addToDay,
+  lastSevenDays,
+  lastWeeks,
+  statsStartKey,
+  weekTotals,
+} from "./buckets";
+
+export { STATS_WEEKS, statsStartKey } from "./buckets";
+export type { DayBar, WeekBar } from "./buckets";
 
 /** The task columns the statistics need. */
 export type StatsTask = Pick<Task, "status" | "priority" | "due_at" | "completed_at">;
 
-/** How far back the charts go: this week plus the 7 before it. */
-export const STATS_WEEKS = 8;
 /** Window for the on-time rate and the priority split. */
 export const STATS_RECENT_DAYS = 30;
-
-export type DayBar = { key: string; label: string; count: number; isToday: boolean };
-export type WeekBar = { start: string; label: string; count: number; isCurrent: boolean };
 
 export type TaskStats = {
   todayKey: string;
@@ -35,19 +44,13 @@ export type TaskStats = {
   totalDone: number;
 };
 
-/** First day of the data the stats page loads (Monday 7 weeks before this week). */
-export function statsStartKey(todayKey: string): string {
-  return addDays(startOfWeek(todayKey), -7 * (STATS_WEEKS - 1));
-}
-
 /** Turn the user's tasks into the numbers and charts of the Thống kê page. */
 export function buildTaskStats(tasks: StatsTask[], now: Date, timeZone: string): TaskStats {
   const todayKey = toDateKey(now, timeZone);
-  const thisWeekStart = startOfWeek(todayKey);
   const windowStart = statsStartKey(todayKey);
   const recentStart = addDays(todayKey, -(STATS_RECENT_DAYS - 1));
 
-  const perDay = new Map<string, number>();
+  const perDay: PerDay = new Map();
   const priority: Record<TaskPriority, number> = { high: 0, medium: 0, low: 0 };
   let onTime = 0;
   let withDeadline = 0;
@@ -66,7 +69,7 @@ export function buildTaskStats(tasks: StatsTask[], now: Date, timeZone: string):
     if (key < windowStart || key > todayKey) continue;
 
     totalDone += 1;
-    perDay.set(key, (perDay.get(key) ?? 0) + 1);
+    addToDay(perDay, key, 1);
 
     if (key >= recentStart) {
       priority[task.priority] += 1;
@@ -77,31 +80,8 @@ export function buildTaskStats(tasks: StatsTask[], now: Date, timeZone: string):
     }
   }
 
-  const countBetween = (from: string, to: string) => {
-    let total = 0;
-    for (const [key, count] of perDay) if (key >= from && key <= to) total += count;
-    return total;
-  };
-
-  const days: DayBar[] = Array.from({ length: 7 }, (_, i) => {
-    const key = addDays(todayKey, i - 6);
-    return {
-      key,
-      label: weekdayLabel(key),
-      count: perDay.get(key) ?? 0,
-      isToday: key === todayKey,
-    };
-  });
-
-  const weeks: WeekBar[] = Array.from({ length: STATS_WEEKS }, (_, i) => {
-    const start = addDays(thisWeekStart, -7 * (STATS_WEEKS - 1 - i));
-    return {
-      start,
-      label: formatDayMonth(start),
-      count: countBetween(start, addDays(start, 6)),
-      isCurrent: start === thisWeekStart,
-    };
-  });
+  const days = lastSevenDays(perDay, todayKey);
+  const weeks = lastWeeks(perDay, todayKey);
 
   // A streak still counts when today has nothing done yet but yesterday does.
   let cursor = perDay.has(todayKey) ? todayKey : addDays(todayKey, -1);
@@ -113,8 +93,7 @@ export function buildTaskStats(tasks: StatsTask[], now: Date, timeZone: string):
 
   return {
     todayKey,
-    thisWeek: countBetween(thisWeekStart, todayKey),
-    lastWeek: countBetween(addDays(thisWeekStart, -7), addDays(thisWeekStart, -1)),
+    ...weekTotals(perDay, todayKey),
     onTime: {
       onTime,
       total: withDeadline,

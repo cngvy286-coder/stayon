@@ -6,6 +6,7 @@ import { getUserTimezone } from "@/lib/data/events";
 import { createClient } from "@/lib/supabase/server";
 import { parseTimeToMinutes, zonedTimeToUtc } from "@/lib/utils/date";
 import { type FieldErrors, firstFieldErrors } from "@/lib/validation/auth";
+import { focusSessionSchema } from "@/lib/validation/focusSession";
 import { taskFormSchema, taskIdSchema, taskStatusSchema } from "@/lib/validation/task";
 import type { TaskStatus } from "@/types/task";
 
@@ -21,6 +22,7 @@ export type TaskActionResult = { ok: true } | { ok: false; message: string };
 
 const FIELDS = ["title", "note", "dueDate", "dueTime", "priority", "remindBefore"] as const;
 const NOT_FOUND = "Không tìm thấy việc này. Có thể việc đã bị xóa.";
+const FOCUS_SAVE_ERROR = "Chưa lưu được phiên tập trung này vào Thống kê.";
 
 /**
  * Validate the task form and turn it into a database row.
@@ -154,5 +156,33 @@ export async function deleteTask(id: string): Promise<TaskActionResult> {
   }
 
   refresh();
+  return { ok: true };
+}
+
+/**
+ * Record a finished Pomodoro focus phase for the statistics (Task 9.2).
+ * The database sets the user and the end time; RLS only accepts the user's own task.
+ */
+export async function recordFocusSession(
+  taskId: string,
+  minutes: number,
+): Promise<TaskActionResult> {
+  const parsed = focusSessionSchema.safeParse({ taskId, minutes });
+  if (!parsed.success) {
+    return { ok: false, message: FOCUS_SAVE_ERROR };
+  }
+
+  // Verifies the user is signed in before touching the database.
+  await getUserTimezone();
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("focus_sessions")
+    .insert({ task_id: parsed.data.taskId, minutes: parsed.data.minutes });
+
+  if (error) {
+    console.error("recordFocusSession failed:", error.code, error.message);
+    return { ok: false, message: FOCUS_SAVE_ERROR };
+  }
   return { ok: true };
 }
