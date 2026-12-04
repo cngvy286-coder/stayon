@@ -25,6 +25,7 @@ function task(overrides: Partial<Task>): Task {
     completed_at: null,
     created_at: vn("2026-11-20T08:00"),
     remind_before_minutes: null,
+    repeat: null,
     ...overrides,
   };
 }

@@ -5,7 +5,7 @@ import type { Task } from "@/types/task";
 import { requireUser } from "./events";
 
 export const TASK_COLUMNS =
-  "id, title, note, due_at, status, priority, completed_at, created_at, remind_before_minutes";
+  "id, title, note, due_at, status, priority, completed_at, created_at, remind_before_minutes, repeat";
 const DONE_VISIBLE_DAYS = 7;
 
 const STEP_COLUMNS = "steps:task_steps(id, title, done, position)";

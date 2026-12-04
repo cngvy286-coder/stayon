@@ -13,6 +13,8 @@ export type TaskFormValues = {
   priority: TaskPriority;
   /** Minutes before as a string, or "" for no reminder. */
   remindBefore: string;
+  /** "daily" | "weekdays" | "weekly" | "monthly", or "" for a one-off task. */
+  repeat: string;
 };
 
 /** Turn a stored task (deadline in UTC) into the edit form's values in the user's timezone. */
@@ -25,5 +27,6 @@ export function taskToFormValues(task: Task, timeZone: string): TaskFormValues {
     dueTime: due ? formatMinutes(minutesOfDay(due, timeZone)) : "",
     priority: task.priority,
     remindBefore: reminderToFormValue(task.remind_before_minutes),
+    repeat: task.repeat ?? "",
   };
 }

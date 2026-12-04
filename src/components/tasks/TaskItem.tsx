@@ -10,7 +10,7 @@ import { TASK_STATUSES, type Task, type TaskStatus } from "@/types/task";
 import { EditTaskModal } from "./EditTaskModal";
 import { StartFocusButton } from "./StartFocusButton";
 import { TaskSteps } from "./TaskSteps";
-import { PRIORITY_STYLES, STATUS_LABELS } from "./taskLabels";
+import { PRIORITY_STYLES, REPEAT_LABELS, STATUS_LABELS } from "./taskLabels";
 
 type TaskItemProps = {
   task: Task;
@@ -88,6 +88,16 @@ export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange 
             >
               {due.overdue && "Quá hạn · "}
               {due.text}
+            </span>
+          )}
+          {task.repeat && (
+            <span
+              className="inline-flex items-center gap-1 text-xs font-medium text-brand-700"
+              title="Việc lặp lại: tick xong thì tự tạo lần sau"
+            >
+              <Icon name="repeat" className="size-3.5" />
+              <span className="sr-only">Lặp lại </span>
+              {REPEAT_LABELS[task.repeat].short}
             </span>
           )}
           {reminder && (

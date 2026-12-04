@@ -31,6 +31,7 @@ const report: Task = {
   completed_at: null,
   created_at: "2026-11-27T03:00:00.000Z",
   remind_before_minutes: null,
+  repeat: null,
 };
 const reading: Task = {
   ...report,
@@ -126,6 +127,17 @@ describe("TaskBoard reminders", () => {
     expect(screen.getByText("Nhắc trước 1 giờ")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Sửa việc: Nộp báo cáo" }));
     expect(screen.getByLabelText("Nhắc trước")).toHaveValue("60");
+  });
+});
+
+describe("TaskBoard repeating tasks", () => {
+  it("labels a repeating task and pre-fills the repeat when editing", async () => {
+    const user = renderBoard([{ ...report, repeat: "daily" }, reading]);
+
+    expect(screen.getAllByText("Hằng ngày")).toHaveLength(1);
+    expect(screen.getByText("Lặp lại", { selector: ".sr-only" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sửa việc: Nộp báo cáo" }));
+    expect(screen.getByLabelText("Lặp lại")).toHaveValue("daily");
   });
 });
 

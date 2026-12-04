@@ -107,6 +107,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | # | Task | Size | File chính | Tiêu chí hoàn thành |
 |---|---|---|---|---|
 | 10.1 | 👤 Việc con (checklist): chia một việc thành các bước nhỏ | M | `supabase/migrations/*`, `src/components/tasks/*`, `src/app/(app)/tasks/actions.ts` | Thêm / tick / xóa bước trong một việc; việc hiện "2/5 bước" và thanh tiến độ |
+| 10.2 | 👤 Công việc lặp lại: xong lần này thì tự tạo lần sau (hằng ngày / T2–T6 / hằng tuần / hằng tháng) | M | `supabase/migrations/*`, `src/components/tasks/*`, `src/lib/validation/task.ts` | Tick xong một việc lặp lại → việc lần sau tự hiện với hạn chót mới, không bị nhân đôi |
 
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 

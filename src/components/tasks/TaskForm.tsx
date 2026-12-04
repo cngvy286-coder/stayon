@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { ReminderSelect } from "@/components/ui/ReminderSelect";
 import type { TaskFormValues } from "@/lib/tasks/taskFormValues";
-import { TASK_PRIORITIES } from "@/types/task";
+import { TASK_PRIORITIES, TASK_REPEATS } from "@/types/task";
 
-import { PRIORITY_STYLES } from "./taskLabels";
+import { PRIORITY_STYLES, REPEAT_LABELS } from "./taskLabels";
 
 const initialState: TaskFormState = { status: "idle" };
 
@@ -74,6 +74,40 @@ export function TaskForm({ action, initialValues, submitLabel, onCancel, onSaved
           />
         </div>
       </fieldset>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="task-repeat" className="text-sm font-medium">
+          Lặp lại
+        </label>
+        <select
+          id="task-repeat"
+          name="repeat"
+          defaultValue={values?.repeat ?? ""}
+          aria-invalid={errors?.repeat ? true : undefined}
+          aria-describedby={errors?.repeat ? "task-repeat-error" : "task-repeat-hint"}
+          className={`h-11 cursor-pointer rounded-xl border bg-surface px-3 text-ink outline-none focus:ring-4 ${
+            errors?.repeat
+              ? "border-rose-400 focus:ring-rose-100"
+              : "border-line focus:border-brand-400 focus:ring-brand-100"
+          }`}
+        >
+          <option value="">Không lặp lại</option>
+          {TASK_REPEATS.map((repeat) => (
+            <option key={repeat} value={repeat}>
+              {REPEAT_LABELS[repeat].option}
+            </option>
+          ))}
+        </select>
+        {errors?.repeat ? (
+          <p id="task-repeat-error" className="text-sm text-rose-600">
+            {errors.repeat}
+          </p>
+        ) : (
+          <p id="task-repeat-hint" className="text-sm text-ink-muted">
+            Tick xong thì tự tạo lần sau với hạn chót mới.
+          </p>
+        )}
+      </div>
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1.5 text-sm font-medium">Độ ưu tiên</legend>

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { remindBeforeField } from "@/lib/reminders";
 import { isDateKey } from "@/lib/utils/date";
-import { TASK_PRIORITIES, TASK_STATUSES } from "@/types/task";
+import { TASK_PRIORITIES, TASK_REPEATS, TASK_STATUSES, type TaskRepeat } from "@/types/task";
 
 /** Time used when a deadline has a date but no time: end of that day. */
 export const DEFAULT_DUE_TIME = "23:59";
@@ -38,6 +38,16 @@ export const taskFormSchema = z
       ),
     priority: z.enum(TASK_PRIORITIES, "Vui lòng chọn độ ưu tiên."),
     remindBefore: remindBeforeField,
+    /** "" = does not repeat (Task 10.2). */
+    repeat: z
+      .string()
+      .optional()
+      .transform((value) => value ?? "")
+      .refine(
+        (value) => value === "" || (TASK_REPEATS as readonly string[]).includes(value),
+        "Kiểu lặp lại không hợp lệ.",
+      )
+      .transform((value) => (value === "" ? null : (value as TaskRepeat))),
   })
   .superRefine((data, ctx) => {
     if (data.dueTime !== "" && data.dueDate === "") {
@@ -45,6 +55,14 @@ export const taskFormSchema = z
         code: "custom",
         message: "Chọn ngày cho hạn chót (hoặc xóa giờ).",
         path: ["dueDate"],
+      });
+    }
+    // The next occurrence is counted from the deadline, so it needs one.
+    if (data.repeat !== null && data.dueDate === "") {
+      ctx.addIssue({
+        code: "custom",
+        message: "Việc lặp lại cần có hạn chót.",
+        path: ["repeat"],
       });
     }
     // A reminder counts back from the deadline, so it needs one.

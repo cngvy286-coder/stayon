@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { addTaskStep, deleteTaskStep, recordFocusSession, toggleTaskStep } from "./actions";
+import {
+  addTaskStep,
+  createTask,
+  deleteTaskStep,
+  recordFocusSession,
+  toggleTaskStep,
+  updateTask,
+} from "./actions";
 
 const { insert, update, remove, eq, select, from } = vi.hoisted(() => {
   const select = vi.fn();
@@ -114,5 +121,45 @@ describe("toggleTaskStep / deleteTaskStep", () => {
     expect((await toggleTaskStep("abc", true)).ok).toBe(false);
     expect((await deleteTaskStep("abc")).ok).toBe(false);
     expect(from).not.toHaveBeenCalled();
+  });
+});
+
+describe("createTask / updateTask repeat", () => {
+  const form = (fields: Record<string, string>) => {
+    const data = new FormData();
+    for (const [key, value] of Object.entries(fields)) data.set(key, value);
+    return data;
+  };
+  const fields = {
+    title: "Tập thể dục",
+    note: "",
+    dueDate: "2026-12-04",
+    dueTime: "18:00",
+    priority: "medium",
+    remindBefore: "",
+    repeat: "daily",
+  };
+
+  it("saves the repeat with the task", async () => {
+    expect(await createTask({ status: "idle" }, form(fields))).toEqual({ status: "success" });
+    expect(insert).toHaveBeenCalledWith(
+      expect.objectContaining({ repeat: "daily", due_at: "2026-12-04T11:00:00.000Z" }),
+    );
+  });
+
+  it("turns repeat off with an empty choice", async () => {
+    expect(await updateTask(taskId, { status: "idle" }, form({ ...fields, repeat: "" }))).toEqual({
+      status: "success",
+    });
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ repeat: null }));
+  });
+
+  it("refuses a repeating task without a deadline", async () => {
+    const state = await createTask(
+      { status: "idle" },
+      form({ ...fields, dueDate: "", dueTime: "" }),
+    );
+    expect(state.fieldErrors).toEqual({ repeat: "Việc lặp lại cần có hạn chót." });
+    expect(insert).not.toHaveBeenCalled();
   });
 });

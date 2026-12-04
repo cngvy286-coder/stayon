@@ -31,6 +31,7 @@ const task = (overrides: Partial<Task>): Task => ({
   completed_at: null,
   created_at: vn("2026-12-01T08:00"),
   remind_before_minutes: 60,
+  repeat: null,
   ...overrides,
 });
 
