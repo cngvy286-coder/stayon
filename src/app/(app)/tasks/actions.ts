@@ -21,7 +21,15 @@ export type TaskFormState = {
 
 export type TaskActionResult = { ok: true } | { ok: false; message: string };
 
-const FIELDS = ["title", "note", "dueDate", "dueTime", "priority", "remindBefore"] as const;
+const FIELDS = [
+  "title",
+  "note",
+  "dueDate",
+  "dueTime",
+  "priority",
+  "remindBefore",
+  "repeat",
+] as const;
 const NOT_FOUND = "Không tìm thấy việc này. Có thể việc đã bị xóa.";
 const FOCUS_SAVE_ERROR = "Chưa lưu được phiên tập trung này vào Thống kê.";
 
@@ -45,12 +53,13 @@ async function readTaskForm(formData: FormData) {
   }
 
   const timeZone = await getUserTimezone();
-  const { title, note, priority, due, remindBefore } = parsed.data;
+  const { title, note, priority, due, remindBefore, repeat } = parsed.data;
   const row = {
     title,
     note,
     priority,
     remind_before_minutes: remindBefore,
+    repeat,
     due_at: due
       ? zonedTimeToUtc(due.date, parseTimeToMinutes(due.time), timeZone).toISOString()
       : null,

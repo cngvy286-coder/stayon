@@ -24,6 +24,7 @@ describe("taskFormSchema", () => {
       priority: "high",
       due: { date: "2026-11-29", time: "17:00" },
       remindBefore: null,
+      repeat: null,
     });
   });
 
@@ -81,5 +82,30 @@ describe("taskIdSchema / taskStatusSchema", () => {
   it("only allows the three statuses", () => {
     expect(taskStatusSchema.safeParse("doing").success).toBe(true);
     expect(taskStatusSchema.safeParse("archived").success).toBe(false);
+  });
+});
+
+describe("taskFormSchema repeat", () => {
+  it("is null when not chosen", () => {
+    expect(taskFormSchema.parse(valid).repeat).toBeNull();
+    expect(taskFormSchema.parse({ ...valid, repeat: "" }).repeat).toBeNull();
+  });
+
+  it("accepts the four kinds", () => {
+    for (const repeat of ["daily", "weekdays", "weekly", "monthly"]) {
+      expect(taskFormSchema.parse({ ...valid, repeat }).repeat).toBe(repeat);
+    }
+  });
+
+  it("rejects anything else", () => {
+    expect(errorsOf({ ...valid, repeat: "yearly" })).toEqual({
+      repeat: "Kiểu lặp lại không hợp lệ.",
+    });
+  });
+
+  it("needs a deadline", () => {
+    expect(errorsOf({ ...valid, dueDate: "", dueTime: "", repeat: "daily" })).toEqual({
+      repeat: "Việc lặp lại cần có hạn chót.",
+    });
   });
 });

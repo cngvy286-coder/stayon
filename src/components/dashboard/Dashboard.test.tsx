@@ -22,6 +22,7 @@ const overdue: Task = {
   completed_at: null,
   created_at: "2026-11-20T00:00:00.000Z",
   remind_before_minutes: null,
+  repeat: null,
 };
 
 const baseEvent: CalendarEvent = {

@@ -16,6 +16,7 @@ const task: Task = {
   completed_at: null,
   created_at: "2026-11-28T03:00:00.000Z",
   remind_before_minutes: null,
+  repeat: null,
 };
 
 describe("taskToFormValues", () => {
@@ -27,7 +28,12 @@ describe("taskToFormValues", () => {
       dueTime: "17:00",
       priority: "high",
       remindBefore: "",
+      repeat: "",
     });
+  });
+
+  it("fills the repeat", () => {
+    expect(taskToFormValues({ ...task, repeat: "weekdays" }, VN).repeat).toBe("weekdays");
   });
 
   it("fills the reminder", () => {
