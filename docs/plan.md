@@ -115,6 +115,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | # | Task | Size | File chính | Tiêu chí hoàn thành |
 |---|---|---|---|---|
 | 11.1 | Giao diện tối: chọn Sáng / Tối / Theo máy trong Cài đặt | M | `src/app/globals.css`, `src/app/layout.tsx`, `src/lib/theme/*`, `src/components/settings/*` | Chọn Tối → cả app chuyển tối, tải lại không nháy trắng; "Theo máy" đổi theo máy |
+| 11.2 | Nút ☀ / ☾ đổi Sáng ↔ Tối nhanh ở thanh bên và đầu trang công khai | S | `src/components/layout/*`, `src/lib/theme/*` | Bấm nút ở mọi trang → đổi ngay, lưu lại, Cài đặt hiện đúng lựa chọn |
 
 ## Giai đoạn 12 — Kết nối ứng dụng khác (sau MVP)
 

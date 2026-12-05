@@ -6,10 +6,12 @@ import {
   THEME_SCRIPT,
   THEME_STORAGE_KEY,
   applySavedTheme,
+  getShownTheme,
   parseThemePreference,
   readThemePreference,
   resolveTheme,
   saveThemePreference,
+  toggleTheme,
 } from "./theme";
 
 /** Pretend the device is in dark (true) or light (false) mode. */
@@ -131,5 +133,24 @@ describe("THEME_SCRIPT (runs in <head> before paint)", () => {
     });
     expect(run).not.toThrow();
     expect(html).toHaveAttribute("data-theme", "light");
+  });
+});
+
+describe("getShownTheme / toggleTheme (Task 11.2)", () => {
+  it("switches what is shown and saves it", () => {
+    mockSystemDark(false);
+    expect(getShownTheme()).toBe("light");
+    toggleTheme();
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+    expect(getShownTheme()).toBe("dark");
+    toggleTheme();
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+  });
+
+  it("leaves Theo máy for the opposite of the device", () => {
+    mockSystemDark(true);
+    expect(getShownTheme()).toBe("dark");
+    toggleTheme();
+    expect(readThemePreference()).toBe("light");
   });
 });

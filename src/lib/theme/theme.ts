@@ -84,3 +84,13 @@ export function subscribeToThemeChanges(onChange: () => void): () => void {
     window.removeEventListener(THEME_CHANGE_EVENT, onChange);
   };
 }
+
+/** The theme on screen now: the saved choice, or the device setting for "Theo máy". */
+export function getShownTheme(): Theme {
+  return resolveTheme(readThemePreference(), systemPrefersDark());
+}
+
+/** The ☀ / ☾ button (Task 11.2): save the opposite of what is shown, leaving "Theo máy". */
+export function toggleTheme(): void {
+  saveThemePreference(getShownTheme() === "dark" ? "light" : "dark");
+}

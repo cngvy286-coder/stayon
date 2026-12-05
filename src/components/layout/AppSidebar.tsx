@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
 import { APP_NAV_ITEMS } from "./navItems";
 import { SignOutButton } from "./SignOutButton";
+import { ThemeToggle } from "./ThemeToggle";
 
 const itemBase =
   "flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium";
@@ -17,8 +18,9 @@ const itemBase =
 export function AppSidebar() {
   return (
     <aside className="border-b border-line bg-surface md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-b-0">
-      <div className="flex h-16 items-center px-4 md:px-6">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 md:pr-3 md:pl-6">
         <Logo href="/dashboard" />
+        <ThemeToggle />
       </div>
       <nav aria-label="Điều hướng chính" className="overflow-x-auto px-2 pb-2 md:flex-1 md:px-3">
         {/*
