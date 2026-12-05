@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { headers } from "next/headers";
 
 import { authErrorMessage } from "@/lib/auth/errors";
+import { feedUrl, generateFeedToken, hashFeedToken } from "@/lib/calendar/feed";
 import { requireUser } from "@/lib/data/events";
 import { verifyPassword } from "@/lib/supabase/verifyPassword";
 import { changePasswordSchema, type FieldErrors, firstFieldErrors } from "@/lib/validation/auth";
@@ -144,5 +145,50 @@ export async function removePushSubscription(endpoint: unknown): Promise<PushAct
     console.error("removePushSubscription failed:", error.code);
     return { ok: false, message: "Không tắt được. Vui lòng thử lại." };
   }
+  return { ok: true };
+}
+
+export type CalendarFeedResult = { ok: true; url?: string } | { ok: false; message: string };
+
+const FEED_ERROR = "Không lưu được link đồng bộ. Vui lòng thử lại.";
+
+/**
+ * Make a new secret calendar link (Task 12.2), replacing the old one, which stops working at
+ * once. Only the token's hash is saved; the link is returned to show once.
+ */
+export async function createCalendarFeed(): Promise<CalendarFeedResult> {
+  const { supabase, userId } = await requireUser();
+  const token = generateFeedToken();
+  const tokenHash = hashFeedToken(token);
+
+  // Update first, insert if there was no link (users may not read the hash, so no upsert).
+  const updated = await supabase
+    .from("calendar_feeds")
+    .update({ token_hash: tokenHash })
+    .eq("user_id", userId)
+    .select("user_id");
+  let error = updated.error;
+  if (!error && (updated.data ?? []).length === 0) {
+    ({ error } = await supabase.from("calendar_feeds").insert({ token_hash: tokenHash }));
+  }
+  if (error) {
+    console.error("createCalendarFeed failed:", error.code, error.message);
+    return { ok: false, message: FEED_ERROR };
+  }
+
+  const origin = (await headers()).get("origin") ?? "http://localhost:3000";
+  refresh();
+  return { ok: true, url: feedUrl(origin, token) };
+}
+
+/** Turn the calendar link off: calendar apps get "not found" from then on. */
+export async function deleteCalendarFeed(): Promise<CalendarFeedResult> {
+  const { supabase, userId } = await requireUser();
+  const { error } = await supabase.from("calendar_feeds").delete().eq("user_id", userId);
+  if (error) {
+    console.error("deleteCalendarFeed failed:", error.code, error.message);
+    return { ok: false, message: "Không tắt được link đồng bộ. Vui lòng thử lại." };
+  }
+  refresh();
   return { ok: true };
 }

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { CalendarFeedSettings } from "@/components/settings/CalendarFeedSettings";
 import { ChangePasswordForm } from "@/components/settings/ChangePasswordForm";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { PushSettings } from "@/components/settings/PushSettings";
 import { ThemeSettings } from "@/components/settings/ThemeSettings";
+import { getCalendarFeedStatus } from "@/lib/data/calendarFeed";
 import { getProfile } from "@/lib/data/profile";
 import { timezoneOptions } from "@/lib/utils/timezones";
 
@@ -33,6 +35,17 @@ export default function SettingsPage() {
 
       <ThemeSettings />
 
+      <Suspense
+        fallback={
+          <div
+            aria-label="Đang tải đồng bộ lịch"
+            className="h-40 animate-pulse rounded-2xl border border-line bg-brand-50/60"
+          />
+        }
+      >
+        <CalendarFeedLoader />
+      </Suspense>
+
       <PushSettings vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ""} />
 
       <ChangePasswordForm />
@@ -47,4 +60,10 @@ async function ProfileLoader() {
   const options = timezoneOptions(new Date(), profile.timezone);
 
   return <ProfileForm profile={profile} timezones={options} />;
+}
+
+async function CalendarFeedLoader() {
+  await connection();
+  const [feed, profile] = await Promise.all([getCalendarFeedStatus(), getProfile()]);
+  return <CalendarFeedSettings createdAt={feed?.createdAt ?? null} timeZone={profile.timezone} />;
 }
