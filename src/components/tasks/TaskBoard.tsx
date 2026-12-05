@@ -4,9 +4,11 @@ import { useOptimistic, useState, useTransition } from "react";
 
 import { setTaskStatus } from "@/app/(app)/tasks/actions";
 import { Alert } from "@/components/ui/Alert";
+import { EMPTY_FILTERS, filterTasks, isFiltering } from "@/lib/tasks/filterTasks";
 import { groupTasks } from "@/lib/tasks/sortTasks";
 import { TASK_STATUSES, type Task, type TaskStatus } from "@/types/task";
 
+import { TaskFilters } from "./TaskFilters";
 import { TaskItem } from "./TaskItem";
 import { STATUS_LABELS } from "./taskLabels";
 
@@ -28,10 +30,12 @@ type TaskBoardProps = {
 /**
  * The three status columns. A status change moves the task immediately (optimistic update)
  * while the Server Action saves it; on failure the task goes back and an error is shown.
+ * The search box and filters above (Task 10.3) narrow every column to the matching tasks.
  */
 export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: TaskBoardProps) {
   const now = new Date(nowIso);
   const [error, setError] = useState<string | null>(null);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [, startTransition] = useTransition();
   const [optimisticTasks, moveTask] = useOptimistic(
     tasks,
@@ -57,10 +61,29 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
     });
   };
 
-  const groups = groupTasks(optimisticTasks);
+  const filtering = isFiltering(filters);
+  const shown = filtering ? filterTasks(optimisticTasks, filters, now, timeZone) : optimisticTasks;
+  const groups = groupTasks(shown);
 
   return (
     <div className="flex flex-col gap-4">
+      <TaskFilters filters={filters} onChange={setFilters} />
+      {filtering && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
+          <p aria-live="polite">
+            {shown.length === 0
+              ? "Không có việc nào khớp."
+              : `Đang hiện ${shown.length} / ${optimisticTasks.length} việc`}
+          </p>
+          <button
+            type="button"
+            onClick={() => setFilters(EMPTY_FILTERS)}
+            className="cursor-pointer rounded-md font-medium text-brand-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          >
+            Xóa bộ lọc
+          </button>
+        </div>
+      )}
       {error && <Alert tone="error">{error}</Alert>}
       <div className="grid gap-6 lg:grid-cols-3">
         {TASK_STATUSES.map((status) => (
@@ -72,7 +95,9 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
               </span>
             </h2>
             {groups[status].length === 0 ? (
-              <p className="text-sm text-ink-muted">{GROUP_HINTS[status]}</p>
+              <p className="text-sm text-ink-muted">
+                {filtering ? "Không có việc khớp." : GROUP_HINTS[status]}
+              </p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {groups[status].map((task) => (
