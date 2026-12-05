@@ -20,8 +20,8 @@ export function ExportCalendarButton() {
         Tải lịch (.ics)
       </a>
       <p id="calendar-export-hint" className="max-w-xs text-xs text-ink-muted sm:text-right">
-        Nhập vào Google Calendar: ⚙ Cài đặt → Nhập và xuất. Gồm lịch và hạn chót công việc chưa
-        xong.
+        Nhập vào Google Calendar: ⚙ Cài đặt → Nhập và xuất. Muốn lịch tự cập nhật: Cài đặt → Đồng bộ
+        lịch.
       </p>
     </div>
   );
