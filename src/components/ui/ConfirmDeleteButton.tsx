@@ -59,7 +59,7 @@ export function ConfirmDeleteButton({
           Không
         </Button>
         <Button
-          className="bg-rose-600 hover:bg-rose-700"
+          className="bg-rose-600 hover:bg-rose-700 dark:bg-red-700 dark:hover:bg-red-800"
           onClick={remove}
           disabled={pending}
           autoFocus

@@ -59,7 +59,7 @@ export function PomodoroTimer({
           <button
             type="button"
             onClick={onPause}
-            className={`${controlClasses} min-w-36 bg-white text-ink hover:bg-white/90`}
+            className={`${controlClasses} min-w-36 bg-white text-night hover:bg-white/90`}
           >
             <Icon name="pause" className="size-4" />
             Tạm dừng
@@ -68,7 +68,7 @@ export function PomodoroTimer({
           <button
             type="button"
             onClick={onStart}
-            className={`${controlClasses} min-w-36 bg-white text-ink hover:bg-white/90`}
+            className={`${controlClasses} min-w-36 bg-white text-night hover:bg-white/90`}
           >
             <Icon name="play" className="size-4" />
             {state.remainingMs === null ? "Bắt đầu" : "Tiếp tục"}

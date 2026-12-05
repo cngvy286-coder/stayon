@@ -110,6 +110,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 10.2 | 👤 Công việc lặp lại: xong lần này thì tự tạo lần sau (hằng ngày / T2–T6 / hằng tuần / hằng tháng) | M | `supabase/migrations/*`, `src/components/tasks/*`, `src/lib/validation/task.ts` | Tick xong một việc lặp lại → việc lần sau tự hiện với hạn chót mới, không bị nhân đôi |
 | 10.3 | Tìm & lọc công việc: tìm theo tên / ghi chú, lọc theo ưu tiên và hạn chót | S | `src/lib/tasks/*`, `src/components/tasks/*` | Gõ tìm (cả không dấu) hoặc chọn bộ lọc → chỉ còn việc khớp, số đếm mỗi cột đúng |
 
+## Giai đoạn 11 — Giao diện (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 11.1 | Giao diện tối: chọn Sáng / Tối / Theo máy trong Cài đặt | M | `src/app/globals.css`, `src/app/layout.tsx`, `src/lib/theme/*`, `src/components/settings/*` | Chọn Tối → cả app chuyển tối, tải lại không nháy trắng; "Theo máy" đổi theo máy |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

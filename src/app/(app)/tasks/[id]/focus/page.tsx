@@ -44,7 +44,7 @@ function FocusSessionSkeleton() {
   return (
     <div
       aria-label="Đang mở phiên tập trung"
-      className="fixed inset-0 z-40 grid place-items-center bg-linear-to-br from-ink via-brand-900 to-brand-800"
+      className="fixed inset-0 z-40 grid place-items-center bg-linear-to-br from-night via-night-brand-900 to-night-brand-800"
     >
       <div className="h-24 w-72 animate-pulse rounded-3xl bg-white/10" />
     </div>

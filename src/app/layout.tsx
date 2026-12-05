@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+
+import { ThemeSync } from "@/components/layout/ThemeSync";
+import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme/theme";
 
 import "./globals.css";
 
@@ -20,10 +23,26 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "STAYON", statusBarStyle: "default" },
 };
 
+// Colour of the mobile browser bar; ThemeSync switches it with the theme (Task 11.1).
+export const viewport: Viewport = { themeColor: THEME_COLORS.light };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+    // The inline script sets data-theme before the first paint (Task 11.1), so React must accept
+    // an <html> attribute it did not render.
+    <html
+      lang="vi"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${beVietnamPro.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="flex min-h-full flex-col font-sans">
+        <ThemeSync />
+        {children}
+      </body>
     </html>
   );
 }

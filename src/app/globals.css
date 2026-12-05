@@ -24,6 +24,88 @@
   --color-line: #e6e6f0;
   --color-ink: #1e1b3a;
   --color-ink-muted: #5d5a78;
+
+  /*
+   * "Night" colours never change with the theme: the focus screen (Task 5.5) is dark in both
+   * modes. Same values as ink / brand-800–900 / teal-800–900 in the light theme.
+   */
+  --color-night: #1e1b3a;
+  --color-night-brand-900: #312f81;
+  --color-night-brand-800: #3733a3;
+  --color-night-teal-900: oklch(38.6% 0.063 188.416);
+  --color-night-teal-800: oklch(43.7% 0.078 188.216);
+  --color-night-amber-200: oklch(92.4% 0.12 95.746);
+}
+
+/* `dark:` follows html[data-theme="dark"] (set by the theme script / Cài đặt), not the media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+html {
+  color-scheme: light;
+}
+
+/*
+ * Dark theme (Task 11.1). Every colour token used by the app gets a dark value, so components
+ * switch without per-file changes. Tints 50–400 become dark backgrounds / borders, 700–900 become
+ * light text; 500–600 stay strong enough for white text on buttons (brand / rose / sky 600 are
+ * lightened a little so they still read as text on dark surfaces).
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #121126;
+  --color-surface: #1b1a33;
+  --color-line: #302e52;
+  --color-ink: #e9e8f6;
+  --color-ink-muted: #a8a6c4;
+
+  --color-brand-50: #1f1d45;
+  --color-brand-100: #2d2b62;
+  --color-brand-200: #3c3982;
+  --color-brand-300: #5552ab;
+  --color-brand-400: #7275e8;
+  --color-brand-500: #6d6ff2;
+  --color-brand-600: #635cee;
+  --color-brand-700: #b3b8fe;
+  --color-brand-800: #cdd1ff;
+  --color-brand-900: #e2e5ff;
+
+  --color-rose-50: #3b1521;
+  --color-rose-100: #4d1b2b;
+  --color-rose-200: #6e2438;
+  --color-rose-300: #a63b58;
+  --color-rose-400: #e05a7c;
+  --color-rose-600: #fb7c97;
+  --color-rose-700: #fda4b8;
+  --color-rose-800: #fecdd6;
+  --color-rose-900: #ffe4ea;
+
+  --color-amber-50: #3a2a10;
+  --color-amber-100: #4a3512;
+  --color-amber-200: #6b4c16;
+  --color-amber-300: #9a6c1c;
+  --color-amber-700: #f8d27f;
+  --color-amber-800: #fbe1a8;
+  --color-amber-900: #fdefd0;
+
+  --color-teal-50: #0f3433;
+  --color-teal-100: #11403e;
+  --color-teal-200: #155652;
+  --color-teal-300: #1f7a73;
+  --color-teal-700: #5eead4;
+  --color-teal-800: #99f6e4;
+  --color-teal-900: #ccfbf1;
+
+  --color-sky-50: #0f2a3a;
+  --color-sky-200: #1d4f6e;
+  --color-sky-600: #38bdf8;
+  --color-sky-900: #e0f2fe;
+
+  --color-slate-100: #2a2d3a;
+  --color-slate-200: #3a3e4e;
+  --color-slate-300: #4b5063;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
 }
 
 body {
