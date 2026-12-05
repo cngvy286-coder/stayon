@@ -116,6 +116,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 |---|---|---|---|---|
 | 11.1 | Giao diện tối: chọn Sáng / Tối / Theo máy trong Cài đặt | M | `src/app/globals.css`, `src/app/layout.tsx`, `src/lib/theme/*`, `src/components/settings/*` | Chọn Tối → cả app chuyển tối, tải lại không nháy trắng; "Theo máy" đổi theo máy |
 
+## Giai đoạn 12 — Kết nối ứng dụng khác (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 12.1 | Xuất lịch ra file .ics (thời khóa biểu + hạn chót công việc) để nhập vào Google Calendar / lịch điện thoại | M | `src/lib/calendar/*`, `src/app/api/calendar/*`, `src/components/schedule/*` | Tải `stayon.ics`, nhập vào Google Calendar thấy đúng lịch, lịch lặp, hạn chót; nhập lại không nhân đôi |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

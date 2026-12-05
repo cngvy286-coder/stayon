@@ -72,3 +72,19 @@ export async function getTask(id: string): Promise<Task | null> {
   }
   return (data as Task | null) ?? null;
 }
+
+/** Open tasks that have a deadline, for the .ics export (Task 12.1). RLS keeps it to the user. */
+export async function getOpenTasksWithDeadline(): Promise<Task[]> {
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("tasks")
+    .select(TASK_COLUMNS)
+    .neq("status", "done")
+    .not("due_at", "is", null)
+    .order("due_at");
+
+  if (error) {
+    throw new Error(`Could not load tasks for export: ${error.message}`);
+  }
+  return (data ?? []) as Task[];
+}
