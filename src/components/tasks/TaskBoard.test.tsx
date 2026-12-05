@@ -195,3 +195,61 @@ describe("TaskBoard focus button", () => {
     expect(router.push).toHaveBeenCalledWith(`/tasks/${report.id}/focus`);
   });
 });
+
+describe("TaskBoard search and filters", () => {
+  const groceries: Task = {
+    ...reading,
+    id: "5e4d3c2b-1a09-4f8e-9d7c-6b5a4f3e2d1c",
+    title: "Đi chợ mua rau",
+    priority: "medium",
+    status: "doing",
+  };
+
+  it("narrows the columns as you type, without accents, and counts the matches", async () => {
+    const user = renderBoard([report, reading, groceries]);
+    await user.type(screen.getByRole("searchbox", { name: "Tìm việc" }), "di cho");
+
+    expect(screen.getByText("Đang hiện 1 / 3 việc")).toBeInTheDocument();
+    expect(within(column("Đang làm")).getByText("Đi chợ mua rau")).toBeInTheDocument();
+    expect(within(column("Cần làm")).getByText("Không có việc khớp.")).toBeInTheDocument();
+    expect(screen.queryByText("Nộp báo cáo")).not.toBeInTheDocument();
+    expect(within(column("Cần làm")).getByText("0")).toBeInTheDocument();
+  });
+
+  it("filters by priority and deadline", async () => {
+    const user = renderBoard([report, reading, groceries]);
+    await user.selectOptions(screen.getByRole("combobox", { name: "Ưu tiên" }), "low");
+    expect(screen.getByText("Đọc sách")).toBeInTheDocument();
+    expect(screen.queryByText("Nộp báo cáo")).not.toBeInTheDocument();
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "Ưu tiên" }), "");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Hạn chót" }), "week");
+    expect(screen.getByText("Nộp báo cáo")).toBeInTheDocument();
+    expect(screen.queryByText("Đọc sách")).not.toBeInTheDocument();
+    expect(screen.getByText("Đang hiện 1 / 3 việc")).toBeInTheDocument();
+  });
+
+  it("says when nothing matches and clears the filters", async () => {
+    const user = renderBoard([report, reading]);
+    await user.type(screen.getByRole("searchbox", { name: "Tìm việc" }), "không có");
+    expect(screen.getByText("Không có việc nào khớp.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    expect(screen.getByRole("searchbox", { name: "Tìm việc" })).toHaveValue("");
+    expect(screen.getByText("Nộp báo cáo")).toBeInTheDocument();
+    expect(screen.getByText("Đọc sách")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Xóa bộ lọc" })).not.toBeInTheDocument();
+  });
+
+  it("still changes status while filtering", async () => {
+    const save = deferred<{ ok: true }>();
+    setTaskStatus.mockReturnValue(save.promise);
+    const user = renderBoard([report, reading]);
+    await user.type(screen.getByRole("searchbox", { name: "Tìm việc" }), "bao cao");
+    await user.click(screen.getByRole("checkbox", { name: "Hoàn thành: Nộp báo cáo" }));
+
+    expect(within(column("Xong")).getByText("Nộp báo cáo")).toBeInTheDocument();
+    expect(setTaskStatus).toHaveBeenCalledWith(report.id, "done");
+    save.resolve({ ok: true });
+  });
+});
