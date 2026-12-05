@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** Header for public pages (landing, auth). */
 export function SiteHeader() {
@@ -15,6 +16,7 @@ export function SiteHeader() {
           >
             Tính năng
           </a>
+          <ThemeToggle />
           <ButtonLink href="/login" variant="ghost">
             Đăng nhập
           </ButtonLink>

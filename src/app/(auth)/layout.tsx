@@ -1,9 +1,11 @@
 import { Logo } from "@/components/layout/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 /** Centered card layout for sign-in / sign-up pages. */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center px-4 py-12">
+    <main className="relative flex flex-1 flex-col items-center justify-center px-4 py-12">
+      <ThemeToggle className="absolute top-4 right-4" />
       <div className="mb-8">
         <Logo />
       </div>
