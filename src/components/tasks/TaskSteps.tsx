@@ -180,7 +180,7 @@ export function TaskSteps({ taskId, taskTitle, steps }: TaskStepsProps) {
               />
               <button
                 type="submit"
-                className="h-8 shrink-0 cursor-pointer rounded-md bg-brand-600 px-3 text-sm font-medium text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                className="h-8 shrink-0 cursor-pointer rounded-md bg-brand-600 px-3 text-sm font-medium text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:hover:bg-night-brand-800"
               >
                 Thêm
               </button>

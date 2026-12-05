@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ChangePasswordForm } from "@/components/settings/ChangePasswordForm";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { PushSettings } from "@/components/settings/PushSettings";
+import { ThemeSettings } from "@/components/settings/ThemeSettings";
 import { getProfile } from "@/lib/data/profile";
 import { timezoneOptions } from "@/lib/utils/timezones";
 
@@ -29,6 +30,8 @@ export default function SettingsPage() {
       >
         <ProfileLoader />
       </Suspense>
+
+      <ThemeSettings />
 
       <PushSettings vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ""} />
 

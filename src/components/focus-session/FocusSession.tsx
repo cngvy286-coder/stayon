@@ -156,8 +156,8 @@ export function FocusSession({
       ref={screen}
       className={`fixed inset-0 z-40 overflow-y-auto text-white transition-colors duration-700 ${
         onBreak
-          ? "bg-linear-to-br from-teal-900 via-teal-800 to-ink"
-          : "bg-linear-to-br from-ink via-brand-900 to-brand-800"
+          ? "bg-linear-to-br from-night-teal-900 via-night-teal-800 to-night"
+          : "bg-linear-to-br from-night via-night-brand-900 to-night-brand-800"
       }`}
     >
       <div className="mx-auto flex min-h-full max-w-5xl flex-col gap-8 px-4 py-5 sm:px-8 sm:py-6">
@@ -212,7 +212,7 @@ export function FocusSession({
           />
 
           {saveNote && (
-            <p aria-live="polite" className="text-sm text-amber-200">
+            <p aria-live="polite" className="text-sm text-night-amber-200">
               {saveNote} Đồng hồ vẫn chạy bình thường.
             </p>
           )}
