@@ -65,3 +65,32 @@ export async function getEventsForRange(
   }
   return [...(oneOff.data ?? []), ...(repeating.data ?? [])] as CalendarEvent[];
 }
+
+/**
+ * Events for the .ics export (Task 12.1): one-off events ending at or after `since`, plus
+ * repeating series not finished before `todayKey`. Series are returned as stored.
+ */
+export async function getEventsForExport(since: Date, todayKey: string): Promise<CalendarEvent[]> {
+  const { supabase } = await requireUser();
+
+  const [oneOff, repeating] = await Promise.all([
+    supabase
+      .from("events")
+      .select(EVENT_COLUMNS)
+      .is("repeat_days", null)
+      .gte("end_at", since.toISOString())
+      .order("start_at"),
+    supabase
+      .from("events")
+      .select(EVENT_COLUMNS)
+      .not("repeat_days", "is", null)
+      .or(`repeat_until.is.null,repeat_until.gte.${todayKey}`)
+      .order("start_at"),
+  ]);
+
+  const error = oneOff.error ?? repeating.error;
+  if (error) {
+    throw new Error(`Could not load events for export: ${error.message}`);
+  }
+  return [...(oneOff.data ?? []), ...(repeating.data ?? [])] as CalendarEvent[];
+}

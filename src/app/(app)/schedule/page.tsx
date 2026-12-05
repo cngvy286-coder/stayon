@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { ExportCalendarButton } from "@/components/schedule/ExportCalendarButton";
 import { WeekView } from "@/components/schedule/WeekView";
 
 export const metadata: Metadata = { title: "Thời khóa biểu" };
@@ -8,9 +9,12 @@ export const metadata: Metadata = { title: "Thời khóa biểu" };
 export default function SchedulePage({ searchParams }: PageProps<"/schedule">) {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Thời khóa biểu</h1>
-        <p className="mt-1 text-ink-muted">Lịch học và lịch làm của bạn trong tuần.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Thời khóa biểu</h1>
+          <p className="mt-1 text-ink-muted">Lịch học và lịch làm của bạn trong tuần.</p>
+        </div>
+        <ExportCalendarButton />
       </div>
 
       {/* The week depends on the URL and the signed-in user, so it renders at request time. */}

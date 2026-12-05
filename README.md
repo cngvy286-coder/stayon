@@ -24,6 +24,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Công việc lặp lại | Hằng ngày / T2–T6 / hằng tuần / hằng tháng; tick xong thì tự tạo lần sau (chép cả các bước) | ✅ Xong |
 | Tìm & lọc công việc | Tìm theo tên / ghi chú (gõ không dấu được), lọc theo ưu tiên và hạn chót | ✅ Xong |
 | Giao diện tối | Chọn Sáng / Tối / Theo máy trong Cài đặt (lưu trên từng thiết bị), không chớp trắng khi tải trang | ✅ Xong |
+| Xuất lịch (.ics) | Tải thời khóa biểu + hạn chót công việc chưa xong để nhập vào Google Calendar / lịch điện thoại | ✅ Xong |
 | Cài đặt | Đổi tên hiển thị, múi giờ, mật khẩu; bật thông báo trên từng thiết bị | ✅ Xong |
 
 ## Tech stack
