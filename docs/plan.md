@@ -124,6 +124,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 12.1 | Xuất lịch ra file .ics (thời khóa biểu + hạn chót công việc) để nhập vào Google Calendar / lịch điện thoại | M | `src/lib/calendar/*`, `src/app/api/calendar/*`, `src/components/schedule/*` | Tải `stayon.ics`, nhập vào Google Calendar thấy đúng lịch, lịch lặp, hạn chót; nhập lại không nhân đôi |
 | 12.2 | 👤 Link tự đồng bộ lịch: link bí mật để Google Calendar / iPhone đăng ký và tự cập nhật | M | `supabase/migrations/*`, `src/app/api/calendar/*`, `src/components/settings/*` | Dán link vào Google "Từ URL" → thấy lịch STAYON; tạo link mới / tắt → link cũ trả 404 |
 
+## Giai đoạn 13 — Chất lượng (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 13.1 | Kiểm thử e2e bằng Playwright (trình duyệt thật) cho các trang không cần đăng nhập + ảnh chụp sáng / tối | M | `playwright.config.ts`, `tests/*`, `package.json` | `npm run test:e2e` xanh trên máy tính và điện thoại; có ảnh chụp các trang công khai |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

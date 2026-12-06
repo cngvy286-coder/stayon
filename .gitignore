@@ -47,3 +47,9 @@ supabase/.temp
 # chrome extension build output (and packed .crx files from "Pack extension")
 extension/dist
 *.crx
+
+# playwright (npm run test:e2e)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

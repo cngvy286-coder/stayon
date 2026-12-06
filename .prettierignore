@@ -10,3 +10,5 @@ next-env.d.ts
 extension/dist
 # Supabase email templates: pasted verbatim into the dashboard (Go template syntax must stay intact)
 supabase/templates
+test-results
+playwright-report
