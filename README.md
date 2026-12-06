@@ -34,7 +34,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 - **Styling:** Tailwind CSS 4
 - **Backend & Database:** Supabase (PostgreSQL + Row Level Security)
 - **Authentication:** Supabase Auth (`@supabase/ssr`)
-- **Testing:** Vitest, React Testing Library
+- **Testing:** Vitest, React Testing Library, Playwright (e2e)
 - **Code quality:** ESLint, Prettier
 - **Deployment:** Vercel + Supabase Cloud
 
@@ -90,6 +90,8 @@ Hướng dẫn từng bước, quyền tiện ích xin và cách xử lý lỗi:
 | `npm run lint` | Kiểm tra code với ESLint |
 | `npm run typecheck` | Kiểm tra kiểu TypeScript |
 | `npm run test` | Chạy unit test |
+| `npm run test:e2e` | Build rồi chạy test e2e trên Chrome thật (cổng 3100, máy tính + điện thoại; xem báo cáo: `npx playwright show-report`) |
+| `npm run e2e:screens` | Chụp ảnh các trang công khai sáng / tối vào `test-results/screens/` |
 | `npm run format` | Format code với Prettier |
 
 ## Cấu trúc thư mục
