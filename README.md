@@ -1,5 +1,7 @@
 # STAYON
 
+[![CI](https://github.com/cngvy286-coder/stayon/actions/workflows/ci.yml/badge.svg)](https://github.com/cngvy286-coder/stayon/actions/workflows/ci.yml)
+
 > Website quản lý thời gian và lịch trình thông minh, giúp bạn **giữ nhịp học tập và làm việc mỗi ngày**.
 
 STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, theo dõi tiến độ công việc và **chặn các website gây xao nhãng theo khung giờ**, để rèn tính kỷ luật và nâng cao hiệu suất.
@@ -93,6 +95,20 @@ Hướng dẫn từng bước, quyền tiện ích xin và cách xử lý lỗi:
 | `npm run test:e2e` | Build rồi chạy test e2e trên Chrome thật (cổng 3100, máy tính + điện thoại; xem báo cáo: `npx playwright show-report`) |
 | `npm run e2e:screens` | Chụp ảnh các trang công khai sáng / tối vào `test-results/screens/` |
 | `npm run format` | Format code với Prettier |
+
+## Kiểm tra tự động (CI)
+
+Mỗi Pull Request vào `main` và mỗi lần push lên `main`, GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) tự chạy 2 job:
+
+- **Kiểm tra code:** `format:check`, `lint`, `typecheck`, `test`, `build:extension`.
+- **E2E:** `npm run test:e2e` (build + Playwright trên Chromium). Khi lỗi, báo cáo Playwright được đính kèm ở trang của lần chạy (giữ 7 ngày).
+
+Cài đặt một lần: GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**, thêm
+`NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (2 giá trị công khai, giống trong `.env.local`).
+Không thêm secret key / service_role.
+
+Tùy chọn: bắt buộc CI xanh mới được merge: **Settings → Rules → Rulesets → New branch ruleset**, nhánh `main`, bật
+**Require status checks to pass** và chọn `Kiểm tra code`, `E2E`.
 
 ## Cấu trúc thư mục
 
