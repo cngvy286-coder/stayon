@@ -129,6 +129,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | # | Task | Size | File chính | Tiêu chí hoàn thành |
 |---|---|---|---|---|
 | 13.1 | Kiểm thử e2e bằng Playwright (trình duyệt thật) cho các trang không cần đăng nhập + ảnh chụp sáng / tối | M | `playwright.config.ts`, `tests/*`, `package.json` | `npm run test:e2e` xanh trên máy tính và điện thoại; có ảnh chụp các trang công khai |
+| 13.2 | Tự kiểm tra trên GitHub (CI): lint, typecheck, test, build, e2e cho mỗi PR và push lên main | S | `.github/workflows/ci.yml` | PR hiện ✅ cho 2 job "Kiểm tra code" và "E2E"; báo cáo Playwright khi lỗi |
 
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
