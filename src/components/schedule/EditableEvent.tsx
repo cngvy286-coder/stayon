@@ -1,6 +1,13 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useCallback, useMemo, useState } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 
 import { updateEvent } from "@/app/(app)/schedule/actions";
 import { Button } from "@/components/ui/Button";
@@ -22,6 +29,13 @@ type EditableEventProps = {
   /** Position of a block in the week grid (computed per event). */
   style?: CSSProperties;
   children: ReactNode;
+  /** Week grid only (Task 14.1): drag the event, or its bottom edge, to a new slot. */
+  drag?: {
+    onMoveStart: (event: ReactPointerEvent<HTMLElement>) => void;
+    onResizeStart: (event: ReactPointerEvent<HTMLElement>) => void;
+    /** True when the click ends a drag and must not open the form. */
+    consumeClick: () => boolean;
+  };
 };
 
 /** Renders an event as a button; clicking it opens the "Sửa lịch" modal. */
@@ -32,6 +46,7 @@ export function EditableEvent({
   className,
   style,
   children,
+  drag,
 }: EditableEventProps) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -45,11 +60,25 @@ export function EditableEvent({
         type="button"
         aria-label={label}
         title={label}
-        onClick={() => setOpen(true)}
-        className={`cursor-pointer text-left transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-500 ${className ?? ""}`}
+        onClick={() => {
+          if (drag?.consumeClick()) return;
+          setOpen(true);
+        }}
+        onPointerDown={drag?.onMoveStart}
+        className={`cursor-pointer text-left ${drag ? "select-none" : ""} transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-500 ${className ?? ""}`}
         style={style}
       >
         {children}
+        {drag && (
+          // Bottom edge: drag to change the end time. Hidden from screen readers
+          // (the edit form does the same with the keyboard).
+          <span
+            aria-hidden
+            title="Kéo để đổi giờ kết thúc"
+            onPointerDown={drag.onResizeStart}
+            className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize"
+          />
+        )}
       </button>
 
       <Modal open={open} onClose={close} title="Sửa lịch">

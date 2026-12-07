@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { firstFieldErrors } from "./auth";
-import { eventFormSchema, eventIdSchema } from "./event";
+import { eventFormSchema, eventIdSchema, eventMoveSchema } from "./event";
 
 describe("eventIdSchema", () => {
   it("accepts a UUID and rejects anything else", () => {
@@ -118,5 +118,28 @@ describe("eventFormSchema", () => {
 
   it("only allows palette colours", () => {
     expect(errorsOf({ ...valid, color: "black" })).toEqual({ color: "Vui lòng chọn màu." });
+  });
+});
+
+describe("eventMoveSchema", () => {
+  it("accepts a day and times of at least 15 minutes on one day", () => {
+    expect(
+      eventMoveSchema.safeParse({ date: "2026-11-30", startMinutes: 555, endMinutes: 570 }).success,
+    ).toBe(true);
+    expect(
+      eventMoveSchema.safeParse({ date: "2026-11-30", startMinutes: 0, endMinutes: 1439 }).success,
+    ).toBe(true);
+  });
+
+  it("rejects bad dates, short events and times outside the day", () => {
+    for (const input of [
+      { date: "2026-02-30", startMinutes: 0, endMinutes: 60 },
+      { date: "2026-11-30", startMinutes: 600, endMinutes: 614 },
+      { date: "2026-11-30", startMinutes: -15, endMinutes: 60 },
+      { date: "2026-11-30", startMinutes: 600, endMinutes: 1440 },
+      { date: "2026-11-30", startMinutes: "600", endMinutes: 700 },
+    ]) {
+      expect(eventMoveSchema.safeParse(input).success).toBe(false);
+    }
   });
 });
