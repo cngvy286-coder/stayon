@@ -71,6 +71,7 @@ const paths = {
     </>
   ),
   moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />,
+  grip: <path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;

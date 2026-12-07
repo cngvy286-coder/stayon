@@ -4,6 +4,7 @@ import { useOptimistic, useState, useTransition } from "react";
 
 import { setTaskStatus } from "@/app/(app)/tasks/actions";
 import { Alert } from "@/components/ui/Alert";
+import { DROP_ATTRIBUTE, useTaskDrag } from "@/hooks/useTaskDrag";
 import { EMPTY_FILTERS, filterTasks, isFiltering } from "@/lib/tasks/filterTasks";
 import { groupTasks } from "@/lib/tasks/sortTasks";
 import { TASK_STATUSES, type Task, type TaskStatus } from "@/types/task";
@@ -31,6 +32,7 @@ type TaskBoardProps = {
  * The three status columns. A status change moves the task immediately (optimistic update)
  * while the Server Action saves it; on failure the task goes back and an error is shown.
  * The search box and filters above (Task 10.3) narrow every column to the matching tasks.
+ * A card can also be dragged by its handle into another column (Task 10.4).
  */
 export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: TaskBoardProps) {
   const now = new Date(nowIso);
@@ -61,6 +63,13 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
     });
   };
 
+  const [announcement, setAnnouncement] = useState("");
+  const { drag, start: startDrag } = useTaskDrag((id, status) => {
+    const task = optimisticTasks.find((item) => item.id === id);
+    if (task) setAnnouncement(`Đã chuyển “${task.title}” sang ${STATUS_LABELS[status]}.`);
+    changeStatus(id, status);
+  });
+
   const filtering = isFiltering(filters);
   const shown = filtering ? filterTasks(optimisticTasks, filters, now, timeZone) : optimisticTasks;
   const groups = groupTasks(shown);
@@ -87,7 +96,18 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
       {error && <Alert tone="error">{error}</Alert>}
       <div className="grid gap-6 lg:grid-cols-3">
         {TASK_STATUSES.map((status) => (
-          <section key={status} aria-labelledby={`tasks-${status}`} className="flex flex-col gap-3">
+          <section
+            key={status}
+            aria-labelledby={`tasks-${status}`}
+            {...{ [DROP_ATTRIBUTE]: status }}
+            className={`-m-2 flex flex-col gap-3 rounded-2xl p-2 transition-colors ${
+              drag && drag.from !== status
+                ? drag.over === status
+                  ? "bg-brand-50 ring-2 ring-brand-400"
+                  : "ring-1 ring-line ring-inset"
+                : ""
+            }`}
+          >
             <h2 id={`tasks-${status}`} className="flex items-center gap-2 font-semibold">
               {STATUS_LABELS[status]}
               <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700 tabular-nums">
@@ -108,6 +128,8 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
                     timeZone={timeZone}
                     hasEnabledRules={hasEnabledRules}
                     onStatusChange={(next) => changeStatus(task.id, next)}
+                    onDragStart={(event) => startDrag(event, task)}
+                    dragging={drag?.id === task.id}
                   />
                 ))}
               </ul>
@@ -115,6 +137,22 @@ export function TaskBoard({ tasks, nowIso, timeZone, hasEnabledRules = true }: T
           </section>
         ))}
       </div>
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
+      {drag && (
+        // The card following the pointer; decorative (the move is announced above).
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed top-0 left-0 z-50 cursor-grabbing rounded-xl border border-brand-300 bg-surface px-4 py-3 font-medium shadow-2xl shadow-brand-900/20"
+          style={{
+            width: drag.width,
+            transform: `translate(${drag.x - drag.offsetX}px, ${drag.y - drag.offsetY}px) rotate(1.5deg)`,
+          }}
+        >
+          <span className="line-clamp-2 break-words">{drag.title}</span>
+        </div>
+      )}
     </div>
   );
 }

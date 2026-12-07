@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { type PointerEvent, useCallback, useState } from "react";
 
 import { Icon } from "@/components/ui/Icon";
 import { reminderLabel } from "@/lib/reminders";
@@ -18,6 +18,10 @@ type TaskItemProps = {
   timeZone: string;
   hasEnabledRules: boolean;
   onStatusChange: (status: TaskStatus) => void;
+  /** Start dragging this card to another column (Task 10.4); no handle when left out. */
+  onDragStart?: (event: PointerEvent<HTMLElement>) => void;
+  /** This card is being dragged: it fades while a copy follows the pointer. */
+  dragging?: boolean;
 };
 
 /**
@@ -27,8 +31,17 @@ type TaskItemProps = {
  * - status select to move it to any group
  * - "▶ Tập trung" (not for done tasks) to open a focus session
  * - the checklist ("2/5 bước"), when the board loaded the steps
+ * - a ⠿ handle to drag it to another column (mouse / touch; keyboard users have the select)
  */
-export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange }: TaskItemProps) {
+export function TaskItem({
+  task,
+  now,
+  timeZone,
+  hasEnabledRules,
+  onStatusChange,
+  onDragStart,
+  dragging = false,
+}: TaskItemProps) {
   const [editing, setEditing] = useState(false);
   const closeEditor = useCallback(() => setEditing(false), []);
   const priority = PRIORITY_STYLES[task.priority];
@@ -37,7 +50,22 @@ export function TaskItem({ task, now, timeZone, hasEnabledRules, onStatusChange 
   const reminder = reminderLabel(task.remind_before_minutes);
 
   return (
-    <li className="flex gap-3 rounded-xl border border-line bg-surface px-3 py-3 sm:px-4">
+    <li
+      className={`flex gap-3 rounded-xl border border-line bg-surface px-3 py-3 transition-opacity sm:px-4 ${
+        dragging ? "border-dashed opacity-40" : ""
+      }`}
+    >
+      {onDragStart && (
+        // Pointer-only shortcut for the status select below, hidden from screen readers.
+        <span
+          aria-hidden="true"
+          title={`Kéo để chuyển cột: ${task.title}`}
+          onPointerDown={onDragStart}
+          className="-my-1 -mr-1.5 -ml-1.5 flex w-6 shrink-0 cursor-grab touch-none items-start justify-center pt-1 text-ink-muted/60 select-none hover:text-brand-700 active:cursor-grabbing sm:-ml-2"
+        >
+          <Icon name="grip" className="size-5" strokeWidth={3} />
+        </span>
+      )}
       <label className="relative mt-0.5 grid size-5 shrink-0 cursor-pointer place-items-center">
         <input
           type="checkbox"

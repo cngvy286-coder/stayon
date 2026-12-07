@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -251,5 +251,126 @@ describe("TaskBoard search and filters", () => {
     expect(within(column("Xong")).getByText("Nộp báo cáo")).toBeInTheDocument();
     expect(setTaskStatus).toHaveBeenCalledWith(report.id, "done");
     save.resolve({ ok: true });
+  });
+});
+
+describe("TaskBoard drag and drop (Task 10.4)", () => {
+  // jsdom has no layout: pretend the three columns sit side by side at x = 100 / 500 / 900.
+  const COLUMN_X = { "Cần làm": 100, "Đang làm": 500, Xong: 900 } as const;
+  const OUTSIDE_X = 2000;
+
+  beforeEach(() => {
+    document.elementFromPoint = (x: number) => {
+      const name = (Object.keys(COLUMN_X) as (keyof typeof COLUMN_X)[]).find(
+        (key) => COLUMN_X[key] === x,
+      );
+      return name ? column(name) : document.body;
+    };
+  });
+
+  const handle = (title: string) => screen.getByTitle(`Kéo để chuyển cột: ${title}`);
+  const pointer = (clientX: number) => ({ clientX, clientY: 300, button: 0, pointerId: 1 });
+
+  function dragTo(title: string, x: number) {
+    fireEvent.pointerDown(handle(title), pointer(COLUMN_X["Cần làm"]));
+    act(() => {
+      fireEvent.pointerMove(window, pointer(x));
+    });
+  }
+
+  it("moves a task dropped on another column and saves it", () => {
+    setTaskStatus.mockResolvedValue({ ok: true });
+    renderBoard();
+
+    dragTo("Nộp báo cáo", COLUMN_X["Đang làm"]);
+    // The target column lights up while a copy of the card follows the pointer.
+    expect(column("Đang làm")).toHaveClass("ring-brand-400");
+    act(() => {
+      fireEvent.pointerUp(window, pointer(COLUMN_X["Đang làm"]));
+    });
+
+    expect(setTaskStatus).toHaveBeenCalledWith(report.id, "doing");
+    expect(within(column("Đang làm")).getByText("Nộp báo cáo")).toBeInTheDocument();
+    expect(within(column("Cần làm")).queryByText("Nộp báo cáo")).not.toBeInTheDocument();
+    expect(screen.getByText("Đã chuyển “Nộp báo cáo” sang Đang làm.")).toBeInTheDocument();
+  });
+
+  it("changes nothing when dropped back on its own column", () => {
+    renderBoard();
+    dragTo("Nộp báo cáo", COLUMN_X["Đang làm"]);
+    act(() => {
+      fireEvent.pointerUp(window, pointer(COLUMN_X["Cần làm"]));
+    });
+
+    expect(setTaskStatus).not.toHaveBeenCalled();
+    expect(within(column("Cần làm")).getByText("Nộp báo cáo")).toBeInTheDocument();
+  });
+
+  it("changes nothing when dropped outside the columns", () => {
+    renderBoard();
+    dragTo("Nộp báo cáo", OUTSIDE_X);
+    act(() => {
+      fireEvent.pointerUp(window, pointer(OUTSIDE_X));
+    });
+
+    expect(setTaskStatus).not.toHaveBeenCalled();
+  });
+
+  it("Esc cancels the drag", () => {
+    renderBoard();
+    dragTo("Nộp báo cáo", COLUMN_X.Xong);
+    act(() => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+    expect(column("Xong")).not.toHaveClass("ring-brand-400");
+
+    // Letting go afterwards does nothing either.
+    fireEvent.pointerUp(window, pointer(COLUMN_X.Xong));
+    expect(setTaskStatus).not.toHaveBeenCalled();
+    expect(within(column("Cần làm")).getByText("Nộp báo cáo")).toBeInTheDocument();
+  });
+
+  it("a cancelled pointer (the browser took the gesture) changes nothing", () => {
+    renderBoard();
+    dragTo("Nộp báo cáo", COLUMN_X.Xong);
+    act(() => {
+      fireEvent.pointerCancel(window, pointer(COLUMN_X.Xong));
+    });
+    fireEvent.pointerUp(window, pointer(COLUMN_X.Xong));
+
+    expect(setTaskStatus).not.toHaveBeenCalled();
+  });
+
+  it("ignores the right mouse button", () => {
+    renderBoard();
+    fireEvent.pointerDown(handle("Nộp báo cáo"), { ...pointer(COLUMN_X["Cần làm"]), button: 2 });
+    fireEvent.pointerUp(window, pointer(COLUMN_X.Xong));
+
+    expect(setTaskStatus).not.toHaveBeenCalled();
+  });
+
+  it("shows the failure and puts the task back when saving fails", async () => {
+    setTaskStatus.mockResolvedValue({ ok: false, message: "Không lưu được trạng thái." });
+    renderBoard();
+    dragTo("Nộp báo cáo", COLUMN_X.Xong);
+    act(() => {
+      fireEvent.pointerUp(window, pointer(COLUMN_X.Xong));
+    });
+
+    expect(await screen.findByText("Không lưu được trạng thái.")).toBeInTheDocument();
+    expect(await within(column("Cần làm")).findByText("Nộp báo cáo")).toBeInTheDocument();
+  });
+
+  it("works while filtering", async () => {
+    setTaskStatus.mockResolvedValue({ ok: true });
+    const user = renderBoard();
+    await user.type(screen.getByRole("searchbox", { name: "Tìm việc" }), "doc sach");
+
+    dragTo("Đọc sách", COLUMN_X.Xong);
+    act(() => {
+      fireEvent.pointerUp(window, pointer(COLUMN_X.Xong));
+    });
+
+    expect(setTaskStatus).toHaveBeenCalledWith(reading.id, "done");
   });
 });
