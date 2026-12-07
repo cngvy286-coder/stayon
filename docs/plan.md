@@ -132,6 +132,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 13.1 | Kiểm thử e2e bằng Playwright (trình duyệt thật) cho các trang không cần đăng nhập + ảnh chụp sáng / tối | M | `playwright.config.ts`, `tests/*`, `package.json` | `npm run test:e2e` xanh trên máy tính và điện thoại; có ảnh chụp các trang công khai |
 | 13.2 | Tự kiểm tra trên GitHub (CI): lint, typecheck, test, build, e2e cho mỗi PR và push lên main | S | `.github/workflows/ci.yml` | PR hiện ✅ cho 2 job "Kiểm tra code" và "E2E"; báo cáo Playwright khi lỗi |
 
+## Giai đoạn 14 — Lịch nâng cao (sau MVP)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 14.1 | Kéo thả trên Lịch tuần: kéo sự kiện sang giờ / ngày khác, kéo mép dưới để đổi thời lượng (máy tính) | M | `src/hooks/useEventDrag.ts`, `src/lib/schedule/eventDrag.ts`, `src/components/schedule/*`, `src/app/(app)/schedule/actions.ts` | Kéo khối lịch → đổi giờ / ngày ngay và được lưu (bước 15 phút); kéo mép dưới → đổi giờ kết thúc; bấm (không kéo) vẫn mở form sửa; Esc → hủy |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

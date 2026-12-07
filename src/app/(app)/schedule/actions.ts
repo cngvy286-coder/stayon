@@ -4,9 +4,9 @@ import { refresh } from "next/cache";
 
 import { getUserTimezone } from "@/lib/data/events";
 import { createClient } from "@/lib/supabase/server";
-import { parseTimeToMinutes, zonedTimeToUtc } from "@/lib/utils/date";
+import { parseTimeToMinutes, toDateKey, zonedTimeToUtc } from "@/lib/utils/date";
 import { type FieldErrors, firstFieldErrors } from "@/lib/validation/auth";
-import { eventFormSchema, eventIdSchema } from "@/lib/validation/event";
+import { eventFormSchema, eventIdSchema, eventMoveSchema } from "@/lib/validation/event";
 
 export type EventFormState = {
   status: "idle" | "error" | "success";
@@ -17,6 +17,7 @@ export type EventFormState = {
 };
 
 export type DeleteEventResult = { ok: true } | { ok: false; message: string };
+export type MoveEventResult = DeleteEventResult;
 
 const FIELDS = ["title", "date", "startTime", "endTime", "color", "note"] as const;
 const NOT_FOUND = "Không tìm thấy lịch này. Có thể lịch đã bị xóa.";
@@ -138,6 +139,62 @@ export async function deleteEvent(id: string): Promise<DeleteEventResult> {
   if (!data || data.length === 0) {
     return { ok: false, message: NOT_FOUND };
   }
+
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * Save a drag on the week grid (Task 14.1): new date and start / end minutes in the user's
+ * timezone. A repeating series keeps its first date (and so its weekdays): only its times change,
+ * for every occurrence. Events that run past midnight cannot be moved this way.
+ */
+export async function moveEvent(id: string, input: unknown): Promise<MoveEventResult> {
+  if (!eventIdSchema.safeParse(id).success) {
+    return { ok: false, message: NOT_FOUND };
+  }
+  const parsed = eventMoveSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, message: "Giờ mới không hợp lệ. Vui lòng thử lại." };
+  }
+
+  // Verifies the user is signed in before touching the database.
+  const timeZone = await getUserTimezone();
+  const supabase = await createClient();
+
+  // RLS only returns the user's own rows.
+  const { data: current, error: readError } = await supabase
+    .from("events")
+    .select("start_at, end_at, repeat_days")
+    .eq("id", id)
+    .maybeSingle();
+  if (readError) {
+    console.error("moveEvent read failed:", readError.code, readError.message);
+    return { ok: false, message: "Không lưu được thay đổi. Vui lòng thử lại." };
+  }
+  if (!current) return { ok: false, message: NOT_FOUND };
+
+  const firstDate = toDateKey(new Date(current.start_at), timeZone);
+  if (toDateKey(new Date(current.end_at), timeZone) !== firstDate) {
+    return {
+      ok: false,
+      message: "Lịch kéo dài qua nửa đêm không kéo được. Hãy sửa bằng form.",
+    };
+  }
+
+  const repeating = Array.isArray(current.repeat_days) && current.repeat_days.length > 0;
+  const date = repeating ? firstDate : parsed.data.date;
+  const row = {
+    start_at: zonedTimeToUtc(date, parsed.data.startMinutes, timeZone).toISOString(),
+    end_at: zonedTimeToUtc(date, parsed.data.endMinutes, timeZone).toISOString(),
+  };
+
+  const { data, error } = await supabase.from("events").update(row).eq("id", id).select("id");
+  if (error) {
+    console.error("moveEvent failed:", error.code, error.message);
+    return { ok: false, message: "Không lưu được thay đổi. Vui lòng thử lại." };
+  }
+  if (!data || data.length === 0) return { ok: false, message: NOT_FOUND };
 
   refresh();
   return { ok: true };

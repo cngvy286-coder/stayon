@@ -88,3 +88,26 @@ export type EventFormInput = z.infer<typeof eventFormSchema>;
 
 /** Event ids are UUIDs; checked before they reach a database query. */
 export const eventIdSchema = z.uuid();
+
+const minuteOfDay = z
+  .number()
+  .int()
+  .min(0)
+  .max(24 * 60 - 1);
+
+/**
+ * A drag on the week grid (Task 14.1): the new local date and start / end minutes since midnight
+ * in the user's timezone. The event stays on one day and lasts at least 15 minutes.
+ */
+export const eventMoveSchema = z
+  .object({
+    date: z.string().refine(isDateKey, "Ngày không hợp lệ."),
+    startMinutes: minuteOfDay,
+    endMinutes: minuteOfDay,
+  })
+  .refine((data) => data.endMinutes - data.startMinutes >= 15, {
+    message: "Lịch phải dài ít nhất 15 phút.",
+    path: ["endMinutes"],
+  });
+
+export type EventMoveInput = z.infer<typeof eventMoveSchema>;
