@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { AccountDataSettings } from "@/components/settings/AccountDataSettings";
 import { CalendarFeedSettings } from "@/components/settings/CalendarFeedSettings";
 import { ChangePasswordForm } from "@/components/settings/ChangePasswordForm";
 import { ProfileForm } from "@/components/settings/ProfileForm";
@@ -51,6 +52,8 @@ export default function SettingsPage() {
       <PushSettings vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ""} />
 
       <ChangePasswordForm />
+
+      <AccountDataSettings />
 
       <Suspense
         fallback={
