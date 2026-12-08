@@ -2,6 +2,7 @@ import { connection } from "next/server";
 
 import { buildDashboardSummary } from "@/lib/dashboard/summary";
 import { getEventsForRange, getUserTimezone } from "@/lib/data/events";
+import { getOnboarding } from "@/lib/data/onboarding";
 import { getDisplayName } from "@/lib/data/profile";
 import { getTasks } from "@/lib/data/tasks";
 import { expandRecurringEvents } from "@/lib/schedule/recurrence";
@@ -15,6 +16,7 @@ import {
   toDateKey,
 } from "@/lib/utils/date";
 
+import { GettingStarted } from "./GettingStarted";
 import { ProgressBar } from "./ProgressBar";
 import { StatTile } from "./StatTile";
 import { TodayEvents } from "./TodayEvents";
@@ -28,7 +30,7 @@ export async function DashboardView() {
   const now = new Date();
   const todayKey = toDateKey(now, timeZone);
 
-  const [displayName, tasks, storedEvents] = await Promise.all([
+  const [displayName, tasks, storedEvents, onboarding] = await Promise.all([
     getDisplayName(),
     getTasks(now),
     getEventsForRange(
@@ -36,6 +38,7 @@ export async function DashboardView() {
       startOfDayInZone(addDays(todayKey, 1), timeZone),
       todayKey,
     ),
+    getOnboarding(),
   ]);
   // Repeating series become this week's occurrences; the summary keeps only today's.
   const events = expandRecurringEvents(storedEvents, startOfWeek(todayKey), timeZone);
@@ -51,6 +54,8 @@ export async function DashboardView() {
         </h1>
         <p className="mt-1 text-ink-muted">{formatLongDate(todayKey)}</p>
       </div>
+
+      <GettingStarted data={onboarding} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile
