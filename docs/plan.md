@@ -144,6 +144,7 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 |---|---|---|---|---|
 | 15.1 | Chuẩn bị ra mắt: mục "Kiểm tra hệ thống" trong Cài đặt (database đủ bảng / cột, thông báo đẩy đã cấu hình) + hướng dẫn `docs/launch.md` | M | `src/lib/data/systemCheck.ts`, `src/components/settings/SystemCheck.tsx`, `docs/launch.md` | Cài đặt hiện ✅ / ❌ từng mục kèm cách sửa; không lộ giá trị bí mật; có checklist ra mắt từng bước, chỉ dùng dịch vụ miễn phí |
 | 15.2 | Hướng dẫn người mới: thẻ "Bắt đầu với STAYON" trên Tổng quan, tự tick khi làm xong từng bước | S | `src/lib/onboarding/steps.ts`, `src/components/dashboard/GettingStarted.tsx` | Người mới thấy 4 bước (thêm lịch, thêm việc, bật thông báo, thử phiên tập trung); bước tự tick theo dữ liệu thật; ẩn được và tự ẩn khi xong hết; không cần migration |
+| 15.3 | Tải dữ liệu của tôi: nút trong Cài đặt tải toàn bộ dữ liệu của mình ra file JSON | S | `src/app/api/account/export/route.ts`, `src/lib/data/accountExport.ts`, `src/components/settings/AccountDataSettings.tsx` | Tải được file JSON chỉ có dữ liệu của mình (lịch, việc, việc con, luật chặn, phiên tập trung), không lộ khóa bí mật; chưa đăng nhập → 401; không migration |
 
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
