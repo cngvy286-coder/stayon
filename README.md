@@ -27,6 +27,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Tìm & lọc công việc | Tìm theo tên / ghi chú (gõ không dấu được), lọc theo ưu tiên và hạn chót | ✅ Xong |
 | Kéo thả công việc | Nắm ⠿ kéo thẻ việc sang cột khác bằng chuột hoặc ngón tay; Esc / thả ngoài để hủy | ✅ Xong |
 | Kéo thả trên Lịch | Trên lưới tuần (máy tính): kéo lịch sang giờ / ngày khác, kéo mép dưới đổi giờ kết thúc (bước 15 phút); lịch lặp lại chỉ đổi giờ | ✅ Xong |
+| Kiểm tra hệ thống | Cài đặt hiện ✓ / ✕ từng migration và biến môi trường thông báo đẩy (không lộ giá trị), kèm cách sửa; checklist ra mắt miễn phí ở [docs/launch.md](docs/launch.md) | ✅ Xong |
 | Giao diện tối | Chọn Sáng / Tối / Theo máy trong Cài đặt (lưu trên từng thiết bị), nút ☀ / ☾ đổi nhanh ở mọi trang, không chớp trắng khi tải trang | ✅ Xong |
 | Xuất lịch (.ics) | Tải thời khóa biểu + hạn chót công việc chưa xong để nhập vào Google Calendar / lịch điện thoại | ✅ Xong |
 | Đồng bộ lịch | Link bí mật để Google Calendar / iPhone / Outlook đăng ký và tự cập nhật lịch STAYON (Cài đặt → Đồng bộ lịch) | ✅ Xong |
@@ -72,6 +73,8 @@ Mỗi lần merge vào `main`, Vercel tự build và cập nhật bản producti
    Link trong thư đi qua `/auth/confirm` (`token_hash`) nên mở được trên mọi máy / trình duyệt.
 6. **Nhắc nhở khi đã đóng STAYON** (Web Push): khóa VAPID, Supabase secret key, cron mỗi phút.
    Hướng dẫn từng bước: **[docs/push.md](docs/push.md)**.
+7. **Ra mắt cho người khác dùng**: checklist từng bước, chỉ gói miễn phí: **[docs/launch.md](docs/launch.md)**.
+   Trong web: **Cài đặt → Kiểm tra hệ thống** báo migration / biến môi trường còn thiếu.
 
 ## Chrome Extension (STAYON Focus)
 

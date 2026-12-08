@@ -6,9 +6,11 @@ import { CalendarFeedSettings } from "@/components/settings/CalendarFeedSettings
 import { ChangePasswordForm } from "@/components/settings/ChangePasswordForm";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { PushSettings } from "@/components/settings/PushSettings";
+import { SystemCheck } from "@/components/settings/SystemCheck";
 import { ThemeSettings } from "@/components/settings/ThemeSettings";
 import { getCalendarFeedStatus } from "@/lib/data/calendarFeed";
 import { getProfile } from "@/lib/data/profile";
+import { getSystemCheck } from "@/lib/data/systemCheck";
 import { timezoneOptions } from "@/lib/utils/timezones";
 
 export const metadata: Metadata = { title: "Cài đặt" };
@@ -49,6 +51,17 @@ export default function SettingsPage() {
       <PushSettings vapidPublicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ""} />
 
       <ChangePasswordForm />
+
+      <Suspense
+        fallback={
+          <div
+            aria-label="Đang kiểm tra hệ thống"
+            className="h-64 animate-pulse rounded-2xl border border-line bg-brand-50/60"
+          />
+        }
+      >
+        <SystemCheckLoader />
+      </Suspense>
     </div>
   );
 }
@@ -66,4 +79,9 @@ async function CalendarFeedLoader() {
   await connection();
   const [feed, profile] = await Promise.all([getCalendarFeedStatus(), getProfile()]);
   return <CalendarFeedSettings createdAt={feed?.createdAt ?? null} timeZone={profile.timezone} />;
+}
+
+async function SystemCheckLoader() {
+  await connection();
+  return <SystemCheck check={await getSystemCheck()} />;
 }

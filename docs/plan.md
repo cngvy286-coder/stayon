@@ -138,6 +138,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 |---|---|---|---|---|
 | 14.1 | Kéo thả trên Lịch tuần: kéo sự kiện sang giờ / ngày khác, kéo mép dưới để đổi thời lượng (máy tính) | M | `src/hooks/useEventDrag.ts`, `src/lib/schedule/eventDrag.ts`, `src/components/schedule/*`, `src/app/(app)/schedule/actions.ts` | Kéo khối lịch → đổi giờ / ngày ngay và được lưu (bước 15 phút); kéo mép dưới → đổi giờ kết thúc; bấm (không kéo) vẫn mở form sửa; Esc → hủy |
 
+## Giai đoạn 15 — Ra mắt (sau MVP, miễn phí)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 15.1 | Chuẩn bị ra mắt: mục "Kiểm tra hệ thống" trong Cài đặt (database đủ bảng / cột, thông báo đẩy đã cấu hình) + hướng dẫn `docs/launch.md` | M | `src/lib/data/systemCheck.ts`, `src/components/settings/SystemCheck.tsx`, `docs/launch.md` | Cài đặt hiện ✅ / ❌ từng mục kèm cách sửa; không lộ giá trị bí mật; có checklist ra mắt từng bước, chỉ dùng dịch vụ miễn phí |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash
