@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 
 import { getEventsForRange, getUserTimezone } from "@/lib/data/events";
+import { getCustomReminders } from "@/lib/data/reminders";
 import { getTasks } from "@/lib/data/tasks";
 import { REMINDER_GRACE_MS, REMINDER_HORIZON_MS, buildReminders } from "@/lib/reminders/schedule";
 import { expandRecurringEvents } from "@/lib/schedule/recurrence";
@@ -28,13 +29,14 @@ export async function GET() {
   const now = new Date();
   const todayKey = toDateKey(now, timeZone);
 
-  const [storedEvents, tasks] = await Promise.all([
+  const [storedEvents, tasks, custom] = await Promise.all([
     getEventsForRange(
       new Date(now.getTime() - REMINDER_GRACE_MS),
       new Date(now.getTime() + REMINDER_HORIZON_MS + MAX_REMINDER_MS),
       todayKey,
     ),
     getTasks(now),
+    getCustomReminders(),
   ]);
 
   // The window can cross into next week, so expand repeating series for both weeks.
@@ -49,7 +51,7 @@ export async function GET() {
   ];
 
   return Response.json(
-    { reminders: buildReminders(events, tasks, now, timeZone) },
+    { reminders: buildReminders(events, tasks, now, timeZone, custom ?? []) },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

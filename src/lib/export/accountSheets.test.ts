@@ -50,6 +50,15 @@ const DATA: AccountExport = {
     },
   ],
   focusSessions: [{ id: "f1", task_id: "t1", minutes: 25, ended_at: "2026-12-08T03:25:00.000Z" }],
+  customReminders: [
+    {
+      id: "r1",
+      title: "Uống nước",
+      note: "Một cốc to",
+      remind_at: "2026-12-09T08:00:00.000Z",
+      repeat: "daily",
+    },
+  ],
   notificationDevices: [{ user_agent: "Chrome trên Windows", created_at: "2026-12-08T12:00:00Z" }],
 };
 
@@ -79,6 +88,7 @@ describe("accountSheets", () => {
       "Việc con",
       "Luật chặn web",
       "Phiên tập trung",
+      "Nhắc nhở riêng",
       "Thiết bị thông báo",
     ]);
   });
@@ -160,6 +170,13 @@ describe("accountSheets", () => {
       "08:00",
       "17:30",
       "Bật",
+    ]);
+    expect(sheetRows("Nhắc nhở riêng")[1]).toEqual([
+      "Uống nước",
+      "09/12/2026",
+      "15:00",
+      "Hằng ngày",
+      "Một cốc to",
     ]);
     expect(sheetRows("Thiết bị thông báo")[1]).toEqual([
       "Chrome trên Windows",

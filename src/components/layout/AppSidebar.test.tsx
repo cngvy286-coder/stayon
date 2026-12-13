@@ -17,14 +17,11 @@ describe("AppSidebar", () => {
     expect(screen.getByRole("link", { name: "Tổng quan" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("shows features that are not built yet as disabled, not as links", () => {
+  it("links to the Nhắc nhở page now that it is built (Task 16.1)", () => {
     render(<AppSidebar />);
 
-    expect(screen.queryByRole("link", { name: /Nhắc nhở/ })).not.toBeInTheDocument();
-    expect(screen.getByText("Nhắc nhở").closest("[aria-disabled]")).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
+    expect(screen.getByRole("link", { name: "Nhắc nhở" })).toHaveAttribute("href", "/reminders");
+    expect(screen.queryByText("Sắp có")).not.toBeInTheDocument();
   });
 
   it("links to features that are ready", () => {
