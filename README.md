@@ -30,6 +30,7 @@ STAYON cho phép người dùng lập thời khóa biểu, đặt nhắc nhở, 
 | Kiểm tra hệ thống | Cài đặt hiện ✓ / ✕ từng migration và biến môi trường thông báo đẩy (không lộ giá trị), kèm cách sửa; checklist ra mắt miễn phí ở [docs/launch.md](docs/launch.md) | ✅ Xong |
 | Hướng dẫn người mới | Thẻ "Bắt đầu với STAYON" trên Tổng quan: 4 bước (thêm lịch, thêm việc, bật thông báo, thử phiên tập trung) tự tick khi làm xong; ẩn được, tự ẩn sau khi xong hết | ✅ Xong |
 | Tải dữ liệu của tôi | Cài đặt → "Dữ liệu của bạn": tải toàn bộ dữ liệu của mình (hồ sơ, lịch, công việc, việc con, luật chặn, phiên tập trung) ra file Excel (mỗi loại một sheet) hoặc JSON, không chứa khóa bí mật | ✅ Xong |
+| Trang Nhắc nhở | Xem mọi nhắc nhở 7 ngày tới (lịch, công việc, nhắc riêng) theo từng ngày; tạo / sửa / xóa nhắc nhở riêng (một lần, hằng ngày, T2–T6, hằng tuần), báo trong tab và qua thông báo đẩy | ✅ Xong |
 | Giao diện tối | Chọn Sáng / Tối / Theo máy trong Cài đặt (lưu trên từng thiết bị), nút ☀ / ☾ đổi nhanh ở mọi trang, không chớp trắng khi tải trang | ✅ Xong |
 | Xuất lịch (.ics) | Tải thời khóa biểu + hạn chót công việc chưa xong để nhập vào Google Calendar / lịch điện thoại | ✅ Xong |
 | Đồng bộ lịch | Link bí mật để Google Calendar / iPhone / Outlook đăng ký và tự cập nhật lịch STAYON (Cài đặt → Đồng bộ lịch) | ✅ Xong |

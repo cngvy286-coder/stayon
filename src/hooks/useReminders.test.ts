@@ -21,6 +21,7 @@ const reminder = (overrides: Partial<Reminder> = {}): Reminder => ({
   title: "Sắp đến: Toán cao cấp",
   body: "10:20 – 11:00 · bắt đầu sau 15 phút",
   href: "/schedule",
+  source: "event",
   ...overrides,
 });
 

@@ -1,5 +1,6 @@
 import { PRIORITY_STYLES, REPEAT_LABELS, STATUS_LABELS } from "@/components/tasks/taskLabels";
 import type { AccountExport } from "@/lib/data/accountExport";
+import { CUSTOM_REPEAT_LABELS } from "@/lib/reminders/custom";
 import { isoWeekdayLabel } from "@/lib/utils/date";
 import type { TaskPriority, TaskRepeat, TaskStatus } from "@/types/task";
 
@@ -182,6 +183,17 @@ export function accountSheets(data: AccountExport, timeZone: string): Sheet[] {
         ...splitDateTime(row.ended_at, timeZone),
         count(row.minutes),
         taskTitle(row.task_id),
+      ],
+    ),
+    sheet(
+      "Nhắc nhở riêng",
+      ["Nhắc gì", ...dateTimeHeaders("Lần đầu"), "Lặp lại", "Ghi chú"],
+      data.customReminders,
+      (row) => [
+        text(row.title),
+        ...splitDateTime(row.remind_at, timeZone),
+        row.repeat ? label(CUSTOM_REPEAT_LABELS, row.repeat) : "Không lặp",
+        text(row.note),
       ],
     ),
     sheet(

@@ -2,6 +2,7 @@ import { type Reminder, buildReminders } from "@/lib/reminders/schedule";
 import { expandRecurringEvents } from "@/lib/schedule/recurrence";
 import { addDays, startOfWeek, toDateKey } from "@/lib/utils/date";
 import type { CalendarEvent } from "@/types/event";
+import type { CustomReminder } from "@/types/reminder";
 import type { Task } from "@/types/task";
 
 /**
@@ -14,6 +15,7 @@ export function dueReminders(
   tasks: Task[],
   now: Date,
   timeZone: string,
+  custom: CustomReminder[] = [],
 ): Reminder[] {
   // The window can touch last week (Monday just after midnight) or next week
   // (a 1-day reminder on Sunday), so expand repeating series for all three.
@@ -26,7 +28,7 @@ export function dueReminders(
   ];
 
   // Each occurrence has its own start time, so ids (item + fire time) stay unique.
-  return buildReminders(events, tasks, now, timeZone).filter(
+  return buildReminders(events, tasks, now, timeZone, custom).filter(
     (reminder) => new Date(reminder.fireAt).getTime() <= now.getTime(),
   );
 }

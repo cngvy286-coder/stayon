@@ -4,6 +4,7 @@ import { REMINDER_GRACE_MS, type Reminder } from "@/lib/reminders/schedule";
 import type { AdminClient } from "@/lib/supabase/admin";
 import { DEFAULT_TIMEZONE, isValidTimeZone } from "@/lib/utils/date";
 import type { CalendarEvent } from "@/types/event";
+import { CUSTOM_REMINDER_COLUMNS, type CustomReminder } from "@/types/reminder";
 import type { Task } from "@/types/task";
 
 import { dueReminders } from "./due";
@@ -72,7 +73,7 @@ export async function sendDueReminders(
   // repeat_until is a local date; two days back covers every timezone.
   const seriesEndFrom = new Date(now.getTime() - 2 * DAY_MS).toISOString().slice(0, 10);
 
-  const [profiles, oneOff, repeating, tasks] = await Promise.all([
+  const [profiles, oneOff, repeating, tasks, custom] = await Promise.all([
     supabase.from("profiles").select("id, timezone").in("id", userIds),
     supabase
       .from("events")
@@ -98,6 +99,13 @@ export async function sendDueReminders(
       .not("remind_before_minutes", "is", null)
       .gte("due_at", from)
       .lte("due_at", to),
+    // The user's own reminders (Task 16.1): one-off ones due now, and every started repeat.
+    supabase
+      .from("reminders")
+      .select(`${CUSTOM_REMINDER_COLUMNS}, user_id`)
+      .in("user_id", userIds)
+      .lte("remind_at", to)
+      .or(`repeat.not.is.null,remind_at.gte.${from}`),
   ]);
   const loadError = profiles.error ?? oneOff.error ?? repeating.error ?? tasks.error;
   if (loadError) throw new Error(`Could not load reminders: ${loadError.message}`);
@@ -113,6 +121,11 @@ export async function sendDueReminders(
     ...((repeating.data ?? []) as Owned<CalendarEvent>[]),
   ]);
   const tasksByUser = groupByUser((tasks.data ?? []) as Owned<Task>[]);
+  // A missing reminders table (migration not run yet) must not stop event / task reminders.
+  if (custom.error) console.error("push send: could not load reminders:", custom.error.message);
+  const customByUser = groupByUser(
+    custom.error ? [] : ((custom.data ?? []) as Owned<CustomReminder>[]),
+  );
 
   const due = new Map<string, Reminder>();
   for (const userId of userIds) {
@@ -121,6 +134,7 @@ export async function sendDueReminders(
       tasksByUser.get(userId) ?? [],
       now,
       timeZones.get(userId) ?? DEFAULT_TIMEZONE,
+      customByUser.get(userId) ?? [],
     );
     for (const reminder of reminders) due.set(`${userId}|${reminder.id}`, reminder);
   }

@@ -60,6 +60,7 @@ describe("GET /api/account/export", () => {
       taskSteps: [],
       blockRules: [],
       focusSessions: [],
+      customReminders: [],
       notificationDevices: [],
     });
     const response = await GET(new Request("http://localhost/api/account/export?format=xlsx"));

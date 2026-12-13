@@ -47,6 +47,13 @@ const SECTIONS = [
     order: "ended_at",
   },
   {
+    key: "customReminders",
+    label: "Nhắc nhở riêng",
+    table: "reminders",
+    columns: "id, title, note, remind_at, repeat, created_at",
+    order: "remind_at",
+  },
+  {
     key: "notificationDevices",
     label: "Thiết bị nhận thông báo",
     table: "push_subscriptions",

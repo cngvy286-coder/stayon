@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { expandRecurringEvents } from "@/lib/schedule/recurrence";
 import type { CalendarEvent } from "@/types/event";
+import type { CustomReminder } from "@/types/reminder";
 import type { Task } from "@/types/task";
 
 import { buildReminders } from "./schedule";
@@ -47,6 +48,7 @@ describe("buildReminders", () => {
         title: "Sắp đến: Toán cao cấp",
         body: "13:00 – 15:00 · bắt đầu sau 15 phút",
         href: "/schedule?week=2026-11-28",
+        source: "event",
       },
     ]);
   });
@@ -59,6 +61,7 @@ describe("buildReminders", () => {
         title: "Sắp đến hạn: Nộp báo cáo",
         body: "Hạn 17:00 · còn 1 giờ",
         href: "/tasks",
+        source: "task",
       },
     ]);
   });
@@ -159,5 +162,46 @@ describe("buildReminders", () => {
       vn("2026-11-28T11:30"),
       vn("2026-11-28T17:45"),
     ]);
+  });
+});
+
+describe("buildReminders with the user's own reminders (Task 16.1)", () => {
+  const custom = (overrides: Partial<CustomReminder>): CustomReminder => ({
+    id: "r1",
+    title: "Uống nước",
+    note: null,
+    remind_at: vn("2026-11-28T15:00"),
+    repeat: null,
+    created_at: vn("2026-11-27T08:00"),
+    ...overrides,
+  });
+
+  it("adds them with their own id, title and link", () => {
+    expect(buildReminders([], [], NOW, VN, [custom({})])).toEqual([
+      {
+        id: `custom:r1:${vn("2026-11-28T15:00")}`,
+        fireAt: vn("2026-11-28T15:00"),
+        title: "Uống nước",
+        body: "Nhắc lúc 15:00",
+        href: "/reminders",
+        source: "custom",
+      },
+    ]);
+  });
+
+  it("uses the note as the body and lists every repeat inside a longer horizon", () => {
+    const daily = custom({ note: "Một cốc to", repeat: "daily" });
+    const week = buildReminders([], [], NOW, VN, [daily], 7 * 24 * 60 * 60 * 1000);
+
+    expect(week).toHaveLength(7);
+    expect(week[0]).toMatchObject({ body: "Một cốc to", fireAt: vn("2026-11-28T15:00") });
+    expect(week[6].fireAt).toBe(vn("2026-12-04T15:00"));
+  });
+
+  it("sorts them together with event and task reminders", () => {
+    const ids = buildReminders([event({})], [task({})], NOW, VN, [custom({})]).map(
+      (reminder) => reminder.source,
+    );
+    expect(ids).toEqual(["event", "custom", "task"]);
   });
 });

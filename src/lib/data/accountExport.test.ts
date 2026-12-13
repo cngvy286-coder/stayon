@@ -51,6 +51,7 @@ describe("buildAccountExport", () => {
       "Việc con": 0,
       "Luật chặn web": 0,
       "Phiên tập trung": 0,
+      "Nhắc nhở riêng": 0,
       "Thiết bị nhận thông báo": 0,
     });
   });

@@ -117,6 +117,12 @@ const DATABASE_CHECKS: { id: string; label: string; migration: string; probes: P
       { rpc: "calendar_feed", args: { p_token: "" } },
     ],
   },
+  {
+    id: "custom-reminders",
+    label: "Nhắc nhở riêng",
+    migration: "20261209090000_create_reminders.sql",
+    probes: [{ table: "reminders", columns: "id, title, note, remind_at, repeat" }],
+  },
 ];
 
 /** PostgREST / Postgres codes for "no such table / column / function". */

@@ -146,6 +146,12 @@ Các task gắn 👤 cần **bạn tự làm hoặc đồng ý** (tạo tài kho
 | 15.2 | Hướng dẫn người mới: thẻ "Bắt đầu với STAYON" trên Tổng quan, tự tick khi làm xong từng bước | S | `src/lib/onboarding/steps.ts`, `src/components/dashboard/GettingStarted.tsx` | Người mới thấy 4 bước (thêm lịch, thêm việc, bật thông báo, thử phiên tập trung); bước tự tick theo dữ liệu thật; ẩn được và tự ẩn khi xong hết; không cần migration |
 | 15.3 | Tải dữ liệu của tôi: nút trong Cài đặt tải toàn bộ dữ liệu của mình ra file JSON | S | `src/app/api/account/export/route.ts`, `src/lib/data/accountExport.ts`, `src/components/settings/AccountDataSettings.tsx` | Tải được file JSON chỉ có dữ liệu của mình (lịch, việc, việc con, luật chặn, phiên tập trung), không lộ khóa bí mật; chưa đăng nhập → 401; không migration |
 
+## Giai đoạn 16 — Nhắc nhở nâng cao (sau MVP, miễn phí)
+
+| # | Task | Size | File chính | Tiêu chí hoàn thành |
+|---|---|---|---|---|
+| 16.1 | Trang Nhắc nhở: xem mọi nhắc nhở sắp tới (từ lịch, công việc) + tạo nhắc nhở riêng (một lần / hằng ngày / T2–T6 / hằng tuần) | M | migration `reminders`, `src/app/(app)/reminders/*`, `src/lib/reminders/schedule.ts`, `src/lib/push/sendDueReminders.ts` | Mục "Nhắc nhở" bấm được; thấy danh sách 7 ngày tới; thêm / sửa / xóa nhắc nhở riêng; nhắc nhở riêng hiện trong tab và qua thông báo đẩy như lịch / công việc; RLS theo auth.uid() |
+
 ## Hướng dẫn nhanh: cài đặt & chạy thử
 
 ```bash

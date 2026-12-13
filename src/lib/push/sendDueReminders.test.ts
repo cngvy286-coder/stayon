@@ -168,4 +168,53 @@ describe("sendDueReminders", () => {
     await expect(sendDueReminders(client, send, NOW)).rejects.toThrow("Could not load reminders");
     expect(send).not.toHaveBeenCalled();
   });
+
+  it("pushes the user's own reminders too (Task 16.1)", async () => {
+    const customId = `custom:r1:${vn("2026-12-03T12:45")}`;
+    const base = standardResponses({
+      events: [],
+      claimed: [{ user_id: "u1", reminder_id: customId }],
+    });
+    const { client, calls } = fakeSupabase((call) => {
+      if (call.table === "reminders") {
+        return {
+          data: [
+            {
+              id: "r1",
+              user_id: "u1",
+              title: "Uống nước",
+              note: null,
+              remind_at: vn("2026-12-01T12:45"),
+              repeat: "daily",
+              created_at: vn("2026-12-01T08:00"),
+            },
+          ],
+        };
+      }
+      return base(call);
+    });
+
+    expect(await sendDueReminders(client, send, NOW)).toMatchObject({ due: 1, sent: 2 });
+    expect(JSON.parse(send.mock.calls[0][1])).toEqual({
+      title: "Uống nước",
+      body: "Nhắc lúc 12:45",
+      href: "/reminders",
+      tag: customId,
+    });
+    const query = calls.find((c) => c.table === "reminders")!;
+    expect(has(query, "in", "user_id")).toBe(true);
+  });
+
+  it("still sends event reminders when the reminders table can't be read", async () => {
+    const base = standardResponses();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { client } = fakeSupabase((call) =>
+      call.table === "reminders"
+        ? { error: { message: 'relation "public.reminders" does not exist' } }
+        : base(call),
+    );
+
+    expect(await sendDueReminders(client, send, NOW)).toMatchObject({ due: 1, sent: 2 });
+    error.mockRestore();
+  });
 });
